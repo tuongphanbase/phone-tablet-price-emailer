@@ -1,9 +1,9 @@
 {
  "repo": "phone-tablet-price-emailer",
  "status": "ok",
- "updated_at": "2026-12-03T15:24:55+00:00",
- "item_count": 416,
- "model_count": 232,
+ "updated_at": "2026-12-04T13:34:21+00:00",
+ "item_count": 454,
+ "model_count": 272,
  "shops": [
   {
    "id": "tgdd",
@@ -38,8 +38,8 @@
   {
    "id": "didongviet",
    "name": "Di Động Việt",
-   "count": 8,
-   "status": "partial"
+   "count": 28,
+   "status": "ok"
   },
   {
    "id": "viettelstore",
@@ -50,8 +50,8 @@
   {
    "id": "nguyenkim",
    "name": "Nguyễn Kim",
-   "count": 0,
-   "status": "failed"
+   "count": 47,
+   "status": "ok"
   },
   {
    "id": "mediamart",
@@ -68,7 +68,7 @@
   {
    "id": "shopdunk",
    "name": "ShopDunk",
-   "count": 72,
+   "count": 43,
    "status": "ok"
   },
   {
