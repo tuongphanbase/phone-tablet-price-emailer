@@ -1,9 +1,9 @@
 {
  "repo": "phone-tablet-price-emailer",
  "status": "ok",
- "updated_at": "2026-12-06T08:18:39+00:00",
- "item_count": 454,
- "model_count": 273,
+ "updated_at": "2026-12-06T21:02:11+00:00",
+ "item_count": 420,
+ "model_count": 254,
  "shops": [
   {
    "id": "tgdd",
@@ -20,8 +20,8 @@
   {
    "id": "cellphones",
    "name": "CellphoneS",
-   "count": 15,
-   "status": "partial"
+   "count": 0,
+   "status": "failed"
   },
   {
    "id": "fptshop",
@@ -38,7 +38,7 @@
   {
    "id": "didongviet",
    "name": "Di Động Việt",
-   "count": 28,
+   "count": 9,
    "status": "ok"
   },
   {
