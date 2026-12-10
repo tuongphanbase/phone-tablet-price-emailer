@@ -1,9 +1,9 @@
 {
  "repo": "phone-tablet-price-emailer",
  "status": "ok",
- "updated_at": "2026-12-09T12:04:46+00:00",
- "item_count": 389,
- "model_count": 236,
+ "updated_at": "2026-12-10T03:47:21+00:00",
+ "item_count": 446,
+ "model_count": 267,
  "shops": [
   {
    "id": "tgdd",
@@ -38,7 +38,7 @@
   {
    "id": "didongviet",
    "name": "Di Động Việt",
-   "count": 25,
+   "count": 35,
    "status": "ok"
   },
   {
@@ -50,8 +50,8 @@
   {
    "id": "nguyenkim",
    "name": "Nguyễn Kim",
-   "count": 0,
-   "status": "failed"
+   "count": 47,
+   "status": "ok"
   },
   {
    "id": "mediamart",
