@@ -1,9 +1,9 @@
 {
  "repo": "phone-tablet-price-emailer",
  "status": "ok",
- "updated_at": "2026-12-10T03:47:21+00:00",
- "item_count": 446,
- "model_count": 267,
+ "updated_at": "2026-12-11T06:16:34+00:00",
+ "item_count": 461,
+ "model_count": 269,
  "shops": [
   {
    "id": "tgdd",
@@ -20,7 +20,7 @@
   {
    "id": "cellphones",
    "name": "CellphoneS",
-   "count": 0,
+   "count": 16,
    "status": "partial"
   },
   {
@@ -50,7 +50,7 @@
   {
    "id": "nguyenkim",
    "name": "Nguyễn Kim",
-   "count": 47,
+   "count": 46,
    "status": "ok"
   },
   {
