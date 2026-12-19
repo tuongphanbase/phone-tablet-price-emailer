@@ -1,9 +1,9 @@
 {
  "repo": "phone-tablet-price-emailer",
  "status": "ok",
- "updated_at": "2026-12-18T17:59:04+00:00",
+ "updated_at": "2026-12-19T05:50:13+00:00",
  "item_count": 476,
- "model_count": 281,
+ "model_count": 282,
  "shops": [
   {
    "id": "tgdd",
@@ -38,7 +38,7 @@
   {
    "id": "didongviet",
    "name": "Di Động Việt",
-   "count": 38,
+   "count": 39,
    "status": "ok"
   },
   {
@@ -74,7 +74,7 @@
   {
    "id": "minhtuan",
    "name": "Minh Tuấn Mobile",
-   "count": 69,
+   "count": 68,
    "status": "ok"
   },
   {
