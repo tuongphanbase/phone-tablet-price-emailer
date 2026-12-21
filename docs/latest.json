@@ -1,117 +1,166 @@
 {
  "repo": "phone-tablet-price-emailer",
  "status": "ok",
- "updated_at": "2026-12-20T17:36:17+00:00",
- "item_count": 461,
- "model_count": 266,
+ "updated_at": "2026-12-21T04:18:27+00:00",
+ "item_count": 477,
+ "model_count": 195,
  "shops": [
   {
    "id": "tgdd",
    "name": "Thế Giới Di Động",
    "count": 0,
-   "status": "failed"
+   "status": "failed",
+   "errors": [
+    "phone: ConnectTimeout",
+    "tablet: ConnectTimeout"
+   ]
   },
   {
    "id": "dmx",
    "name": "Điện Máy Xanh",
    "count": 0,
-   "status": "failed"
+   "status": "failed",
+   "errors": [
+    "phone: ConnectTimeout",
+    "tablet: ConnectTimeout"
+   ]
   },
   {
    "id": "cellphones",
    "name": "CellphoneS",
    "count": 16,
-   "status": "partial"
+   "status": "partial",
+   "errors": [
+    "phone: parse error IndexError",
+    "tablet: 1 item(s) skipped, name too short to tell the model"
+   ]
   },
   {
    "id": "fptshop",
    "name": "FPT Shop",
    "count": 0,
-   "status": "failed"
+   "status": "failed",
+   "errors": [
+    "phone: browser: TimeoutError",
+    "tablet: browser: TimeoutError"
+   ]
   },
   {
    "id": "hoangha",
    "name": "Hoàng Hà Mobile",
    "count": 20,
-   "status": "partial"
+   "status": "partial",
+   "errors": [
+    "tablet: HTTP 404"
+   ]
   },
   {
    "id": "didongviet",
    "name": "Di Động Việt",
-   "count": 21,
-   "status": "partial"
+   "count": 37,
+   "status": "ok",
+   "errors": []
   },
   {
    "id": "viettelstore",
    "name": "Viettel Store",
    "count": 0,
-   "status": "partial"
+   "status": "partial",
+   "errors": [
+    "phone: no products found",
+    "tablet: 1 item(s) skipped, name too short to tell the model"
+   ]
   },
   {
    "id": "nguyenkim",
    "name": "Nguyễn Kim",
    "count": 46,
-   "status": "ok"
+   "status": "ok",
+   "errors": []
   },
   {
    "id": "mediamart",
    "name": "MediaMart",
    "count": 152,
-   "status": "ok"
+   "status": "ok",
+   "errors": []
   },
   {
    "id": "24hstore",
    "name": "24hStore",
    "count": 50,
-   "status": "ok"
+   "status": "ok",
+   "errors": []
   },
   {
    "id": "shopdunk",
    "name": "ShopDunk",
    "count": 51,
-   "status": "ok"
+   "status": "ok",
+   "errors": []
   },
   {
    "id": "minhtuan",
    "name": "Minh Tuấn Mobile",
    "count": 68,
-   "status": "ok"
+   "status": "ok",
+   "errors": []
   },
   {
    "id": "hnam",
    "name": "Hnam Mobile",
    "count": 0,
-   "status": "failed"
+   "status": "failed",
+   "errors": [
+    "phone: HTTP 522",
+    "tablet: HTTP 522"
+   ]
   },
   {
    "id": "clickbuy",
    "name": "Clickbuy",
    "count": 1,
-   "status": "partial"
+   "status": "partial",
+   "errors": [
+    "tablet: HTTP 404"
+   ]
   },
   {
    "id": "bachlong",
    "name": "Bạch Long Mobile",
    "count": 0,
-   "status": "failed"
+   "status": "failed",
+   "errors": [
+    "phone: no products found",
+    "tablet: no products found"
+   ]
   },
   {
    "id": "didongthongminh",
    "name": "Di Động Thông Minh",
    "count": 36,
-   "status": "ok"
+   "status": "ok",
+   "errors": []
   },
   {
    "id": "phongvu",
    "name": "Phong Vũ",
    "count": 0,
-   "status": "failed"
+   "status": "failed",
+   "errors": [
+    "phone: browser: TimeoutError",
+    "tablet: browser: TimeoutError"
+   ]
   },
   {
    "id": "tiki",
    "name": "Tiki",
    "count": 0,
-   "status": "failed"
+   "status": "failed",
+   "errors": [
+    "phone: HTTP 403",
+    "tablet: HTTP 403"
+   ]
   }
  ]
 }
