@@ -24,15 +24,13 @@ import hashlib
 import json
 import os
 import shutil
-import smtplib
-import ssl
 import sys
 from datetime import datetime, timezone
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
 from zoneinfo import ZoneInfo
 
 from phone_prices import collect, history, report, sent
+
+import botkit
 
 EMAIL_DIR = "email"
 HISTORY_FILE = os.environ.get("PRICE_HISTORY_FILE", "state/price_history.json")
@@ -155,14 +153,10 @@ def cmd_send():
     if not sender or not password:
         sys.exit("GMAIL_ADDRESS and GMAIL_APP_PASSWORD must be set to send.")
     recipient = os.environ.get("PHONE_RECIPIENT") or sender
-    read = lambda n: open(os.path.join(EMAIL_DIR, n), encoding="utf-8").read()  # noqa: E731
-    msg = MIMEMultipart("alternative")
-    msg["Subject"], msg["From"], msg["To"] = read("subject.txt"), sender, recipient
-    msg.attach(MIMEText(read("body.txt"), "plain", "utf-8"))
-    msg.attach(MIMEText(read("body.html"), "html", "utf-8"))
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as server:
-        server.login(sender, password)
-        server.sendmail(sender, [r.strip() for r in recipient.split(",") if r.strip()], msg.as_string())
+    draft = botkit.read_draft(EMAIL_DIR, meta=None)
+    msg = botkit.build_email(draft["subject"], sender, recipient, draft["text"], draft["html"],
+                             charset="utf-8")
+    botkit.send_email(msg, sender, password, botkit.split_recipients(recipient))
     print(f"Sent to {recipient}")
 
 
