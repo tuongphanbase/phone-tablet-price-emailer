@@ -1,9 +1,9 @@
 {
  "repo": "phone-tablet-price-emailer",
  "status": "ok",
- "updated_at": "2026-12-21T06:28:01+00:00",
- "item_count": 477,
- "model_count": 195,
+ "updated_at": "2026-12-21T21:22:46+00:00",
+ "item_count": 423,
+ "model_count": 168,
  "shops": [
   {
    "id": "tgdd",
@@ -41,8 +41,8 @@
    "count": 0,
    "status": "failed",
    "errors": [
-    "phone: browser: TimeoutError",
-    "tablet: browser: TimeoutError"
+    "phone: no products found",
+    "tablet: no products found"
    ]
   },
   {
@@ -57,7 +57,7 @@
   {
    "id": "didongviet",
    "name": "Di Động Việt",
-   "count": 37,
+   "count": 30,
    "status": "ok",
    "errors": []
   },
@@ -74,9 +74,12 @@
   {
    "id": "nguyenkim",
    "name": "Nguyễn Kim",
-   "count": 46,
-   "status": "ok",
-   "errors": []
+   "count": 0,
+   "status": "failed",
+   "errors": [
+    "phone: no products found",
+    "tablet: no products found"
+   ]
   },
   {
    "id": "mediamart",
@@ -119,9 +122,10 @@
   {
    "id": "clickbuy",
    "name": "Clickbuy",
-   "count": 1,
-   "status": "partial",
+   "count": 0,
+   "status": "failed",
    "errors": [
+    "phone: no products found",
     "tablet: HTTP 404"
    ]
   },
