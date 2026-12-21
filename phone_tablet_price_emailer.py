@@ -63,6 +63,16 @@ def dashboard_url():
     return f"https://{owner}.github.io/{name}/"
 
 
+def report_status(level, message):
+    """
+    Leave a note for the emailer dashboard: a GitHub Actions annotation
+    titled "bot-status". Use "error" when no price came back and no email
+    was sent, "warning" when some shops came back empty.
+    """
+    text = " ".join(str(message).split()).replace("%", "%25")
+    print(f"::{level} title=bot-status::{text}", flush=True)
+
+
 def run_collect():
     shops = collect.load_shops(os.environ.get("SHOPS_FILE", "shops.json"), os.environ.get("SHOPS"))
     snap = collect.collect(shops, workers=int(os.environ.get("FETCH_WORKERS") or "8"))
@@ -85,7 +95,11 @@ def cmd_generate():
     if not snap["items"]:
         print("No prices found in any shop; nothing to send.")
         print(json.dumps(snap["shops"], ensure_ascii=False, indent=1))
+        report_status("error", f"Không lấy được giá ở cửa hàng nào ({len(snap['shops'])} cửa hàng), không gửi email.")
         return
+    empty_shops = [h["name"] for h in snap["shops"] if not h["count"]]
+    if empty_shops:
+        report_status("warning", f"{len(empty_shops)}/{len(snap['shops'])} cửa hàng không lấy được giá: {', '.join(empty_shops)}.")
     now = now_local()
     today = now.date().isoformat()
     hist = history.load(HISTORY_FILE)
