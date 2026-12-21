@@ -318,3 +318,46 @@ class SameNewsNotEmailedTwice(unittest.TestCase):
                "watchlist": [{"match": "iphone 16 256gb", "target": 950}],
                "groups": {group["key"]: group}}
         self.assertEqual(report.news_keys(ctx), {"drop|a|https://a.vn/p|1000|900", "target|iphone 16|256gb|900"})
+
+
+class CardParserEdgeCases(unittest.TestCase):
+    def test_price_far_from_any_link_is_skipped_not_an_error(self):
+        # A price nested more than 7 levels deep with no link around it
+        # used to raise IndexError and lose the whole page (CellphoneS).
+        deep = "<div>" * 10 + "Trả trước 12.990.000₫" + "</div>" * 10
+        page = f"""<html><body>{deep}
+          <div class=c><a href="/p/1"><h3>Samsung Galaxy A56 8GB 256GB</h3></a><span>9.490.000₫</span></div>
+        </body></html>"""
+        found = parse.parse_auto(page, "https://cellphones.com.vn/mobile.html")
+        self.assertEqual([p.name for p in found], ["Samsung Galaxy A56 8GB 256GB"])
+
+
+class BrowserWaits(unittest.TestCase):
+    def test_networkidle_timeout_keeps_the_page(self):
+        import types
+        from unittest import mock
+        from phone_prices import fetch
+
+        class Page:
+            def goto(self, *a, **k): pass
+            def wait_for_load_state(self, *a, **k): raise TimeoutError("networkidle")
+            def wait_for_function(self, *a, **k): raise TimeoutError("prices")
+            mouse = types.SimpleNamespace(wheel=lambda *a: None)
+            def wait_for_timeout(self, *a): pass
+            def content(self): return "<html>loaded</html>"
+            def close(self): pass
+
+        class Browser:
+            def new_context(self, **k): return types.SimpleNamespace(new_page=Page)
+            def close(self): pass
+
+        class PW:
+            chromium = types.SimpleNamespace(launch=lambda **k: Browser())
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+
+        fake = types.ModuleType("playwright.sync_api")
+        fake.sync_playwright = PW
+        with mock.patch.dict(sys.modules, {"playwright": types.ModuleType("playwright"), "playwright.sync_api": fake}):
+            out = fetch.fetch_browser_pages(["https://fptshop.com.vn/dien-thoai"])
+        self.assertEqual(out["https://fptshop.com.vn/dien-thoai"], "<html>loaded</html>")

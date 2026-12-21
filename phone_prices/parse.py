@@ -265,7 +265,10 @@ def from_cards(soup, base_url, selectors=None):
             if links:
                 break
             el = el.parent
-        if el is None or id(el) in seen:
+        # No link within 7 levels: not a product card. Without this check
+        # links was empty and links[0] below raised IndexError, which threw
+        # away CellphoneS's whole phone page.
+        if el is None or not links or id(el) in seen:
             continue
         hrefs = {a["href"] for a in links}
         if len(hrefs) > 2:  # climbed past the card into a grid of products
