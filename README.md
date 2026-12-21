@@ -58,6 +58,13 @@ Without the Gmail secrets the run still updates the dashboard and skips the
 email. The price history is kept on the `phone-price-state` branch. With
 `SEND_ONLY_ON_CHANGE=true` no email is sent when no price changed.
 
+Runs wait for each other (one `concurrency` group), and a run does not email
+news that a recent email already gave: if it has no new price drop and no
+newly reached target, and the last email went out less than
+`MIN_HOURS_BETWEEN_EMAILS` hours ago (default 6), it skips the email. What
+the last emails said is kept in `state/last_email.json` on the state branch.
+To send anyway, run the workflow by hand with **force** ticked.
+
 Locally:
 
 ```
@@ -81,5 +88,6 @@ pages, model matching, price history, the email and the dashboard files.
 - `phone_prices/models.py` — recognises the same model across shops
 - `phone_prices/collect.py` — runs all shops and groups offers by model
 - `phone_prices/history.py` — price history and drops
+- `phone_prices/sent.py` — remembers recent emails so the same news is not sent twice
 - `phone_prices/report.py` — the email sections and the dashboard files
 - `docs/` — the dashboard

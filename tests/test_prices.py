@@ -266,3 +266,55 @@ class NamesWithPrices(unittest.TestCase):
         h = snap["shops"][0]
         self.assertEqual(h["count"], 1)
         self.assertTrue(any("1 item(s) skipped" in e for e in h["errors"]))
+
+
+class SameNewsNotEmailedTwice(unittest.TestCase):
+    """21/12/2026: two runs a minute apart both emailed the same drops."""
+
+    def setUp(self):
+        from datetime import datetime, timezone
+        from phone_prices import sent
+        self.sent = sent
+        self.t0 = datetime(2026, 12, 21, 4, 18, tzinfo=timezone.utc)
+
+    def hours(self, h):
+        from datetime import timedelta
+        return self.t0 + timedelta(hours=h)
+
+    def test_first_email_is_sent(self):
+        self.assertTrue(self.sent.decide(None, {"drop|a|2|1"}, self.t0, 6)[0])
+
+    def test_rerun_with_same_or_fewer_drops_waits(self):
+        state = self.sent.record(None, {"drop|a|2|1", "drop|b|5|4"}, self.t0, "2026-12-21")
+        ok, why = self.sent.decide(state, {"drop|a|2|1"}, self.hours(0.1), 6)
+        self.assertFalse(ok)
+        self.assertIn("nothing new", why)
+        self.assertFalse(self.sent.decide(state, set(), self.hours(0.1), 6)[0])
+
+    def test_new_drop_is_sent_at_once(self):
+        state = self.sent.record(None, {"drop|a|2|1"}, self.t0, "2026-12-21")
+        self.assertTrue(self.sent.decide(state, {"drop|a|2|1", "drop|c|9|8"}, self.hours(0.1), 6)[0])
+
+    def test_schedule_still_sends_after_the_gap(self):
+        state = self.sent.record(None, {"drop|a|2|1"}, self.t0, "2026-12-21")
+        self.assertTrue(self.sent.decide(state, {"drop|a|2|1"}, self.hours(12), 6)[0])
+        self.assertTrue(self.sent.decide(state, set(), self.hours(0.1), 0)[0])  # 0 = off
+
+    def test_record_keeps_recent_news_only(self):
+        state = self.sent.record(None, {"drop|old|2|1"}, self.t0, "2026-12-10")
+        state = self.sent.record(state, {"drop|a|2|1"}, self.t0, "2026-12-21")
+        self.assertEqual(state["news"], [["drop|a|2|1", "2026-12-21"]])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "state", "last_email.json")
+            self.sent.save(state, path)
+            self.assertEqual(self.sent.load(path), state)
+            self.assertIsNone(self.sent.load(os.path.join(tmp, "missing.json")))
+
+    def test_news_keys_are_drops_and_targets(self):
+        item = {"shop": "a", "url": "https://a.vn/p", "name": "iPhone"}
+        group = {"key": "iphone 16|256gb", "model": "iPhone 16", "offers": [{"price": 900}]}
+        ctx = {"changes": [{"item": item, "before": 1000, "after": 900, "pct": -10.0},
+                           {"item": item, "before": 1000, "after": 990, "pct": -1.0}],
+               "watchlist": [{"match": "iphone 16 256gb", "target": 950}],
+               "groups": {group["key"]: group}}
+        self.assertEqual(report.news_keys(ctx), {"drop|a|https://a.vn/p|1000|900", "target|iphone 16|256gb|900"})

@@ -15,10 +15,16 @@ on:
         description: "Only these shop ids (comma separated), empty = all"
         required: false
         default: ""
+      force:
+        description: "Send the email even if an email with the same news went out in the last 6 hours"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # to save the price history branch and the dashboard data
 
+# Runs wait for each other, so the next one reads the state the last one saved
+# (state/last_email.json stops it from emailing the same news again).
 concurrency:
   group: phone-prices
   cancel-in-progress: false
@@ -34,6 +40,8 @@ jobs:
       SHOPS: ${{ github.event.inputs.shops }}
       TIMEZONE: Asia/Ho_Chi_Minh
       SEND_ONLY_ON_CHANGE: "true"
+      MIN_HOURS_BETWEEN_EMAILS: "6"
+      FORCE_SEND: ${{ github.event.inputs.force }}
     steps:
       - uses: actions/checkout@v7
 
@@ -62,6 +70,7 @@ jobs:
             mkdir -p state
             git show FETCH_HEAD:state/price_history.json > state/price_history.json 2>/dev/null || true
             git show FETCH_HEAD:state/last_hash.txt > state/last_hash.txt 2>/dev/null || true
+            git show FETCH_HEAD:state/last_email.json > state/last_email.json 2>/dev/null || true
           fi
 
       - name: Generate email and dashboard data
@@ -97,7 +106,19 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add docs/latest.json docs/models.json docs/prices.csv 2>/dev/null || true
-          git diff --cached --quiet && exit 0
-          git commit -q -m "Update phone prices [skip ci]"
-          git pull -q --rebase origin main && git push -q origin HEAD:main
+          # A queued run checks out the commit it was started on, so main may
+          # have moved (another run saved newer data). Put this run's files on
+          # top of the newest main instead of rebasing, which conflicted.
+          files="docs/latest.json docs/models.json docs/prices.csv"
+          keep="$RUNNER_TEMP/docs" && mkdir -p "$keep"
+          for f in $files; do if [ -f "$f" ]; then cp "$f" "$keep/"; fi; done
+          for attempt in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard FETCH_HEAD
+            cp "$keep"/* docs/ 2>/dev/null || true
+            git add $files 2>/dev/null || true
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Update phone prices [skip ci]"
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

@@ -14,6 +14,9 @@ Environment variables (all optional except the Gmail ones for "send"):
     SHOPS                               only these shop ids, e.g. "tgdd,cellphones"
     FETCH_WORKERS                       pages fetched at the same time (default 8)
     SEND_ONLY_ON_CHANGE                 "true": no email when no price changed
+    MIN_HOURS_BETWEEN_EMAILS            an email with no new drop or target waits this
+                                        long after the last one (default 6, 0 = off)
+    FORCE_SEND                          "true": email even when nothing is new
     MIN_DROP_PCT                        smallest drop listed in the email (default 3)
     TIMEZONE                            default Asia/Ho_Chi_Minh
 """
@@ -24,16 +27,28 @@ import shutil
 import smtplib
 import ssl
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from zoneinfo import ZoneInfo
 
-from phone_prices import collect, history, report
+from phone_prices import collect, history, report, sent
 
 EMAIL_DIR = "email"
 HISTORY_FILE = os.environ.get("PRICE_HISTORY_FILE", "state/price_history.json")
 HASH_FILE = os.environ.get("STATE_FILE", "state/last_hash.txt")
+SENT_FILE = os.environ.get("SENT_FILE", "state/last_email.json")
+
+
+def env_flag(name):
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes")
+
+
+def min_hours():
+    try:
+        return float(os.environ.get("MIN_HOURS_BETWEEN_EMAILS") or "6")
+    except ValueError:
+        return 6.0
 
 
 def now_local():
@@ -92,12 +107,22 @@ def cmd_generate():
             unchanged = f.read().strip() == fingerprint
     except OSError:
         unchanged = False
-    if unchanged and os.environ.get("SEND_ONLY_ON_CHANGE", "false").lower() == "true":
+    force = env_flag("FORCE_SEND")
+    if unchanged and env_flag("SEND_ONLY_ON_CHANGE") and not force:
         print("No price changed since the last email; not sending.")
         return
+    news = report.news_keys(ctx)
+    last = sent.load(SENT_FILE)
+    utc_now = datetime.now(timezone.utc)
+    ok, why = sent.decide(last, news, utc_now, min_hours())
+    if not ok and not force:
+        print(f"Not sending: {why}.")
+        return
+    print(f"Sending: {'FORCE_SEND is on' if force and not ok else why}.")
     os.makedirs(os.path.dirname(HASH_FILE) or ".", exist_ok=True)
     with open(HASH_FILE, "w", encoding="utf-8") as f:
         f.write(fingerprint)
+    sent.save(sent.record(last, news, utc_now, today), SENT_FILE)
 
     subject, body_html, body_text = report.build_email(ctx)
     os.makedirs(EMAIL_DIR)

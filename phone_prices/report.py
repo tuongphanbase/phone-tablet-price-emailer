@@ -71,6 +71,21 @@ def watch_matches(watch, groups):
     return hits
 
 
+def news_keys(ctx):
+    """What makes this email worth sending: each drop it lists and each watched
+    model at or under its target, with the prices, so the same news has the
+    same key in every run (see phone_prices/sent.py)."""
+    keys = {f"drop|{hist.item_id(c['item'])}|{c['before']}|{c['after']}"
+            for c in ctx["changes"] if c["pct"] <= -MIN_DROP_PCT}
+    for w in ctx["watchlist"]:
+        target = w.get("target")
+        for g in watch_matches(w, ctx["groups"]) if target else []:
+            best = g["offers"][0]["price"]
+            if best <= target:
+                keys.add(f"target|{g['key']}|{best}")
+    return keys
+
+
 # --------------------------------------------------------------- sections
 
 def section_watch(ctx):
