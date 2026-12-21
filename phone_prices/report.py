@@ -179,7 +179,10 @@ def write_dashboard(ctx, docs_dir="docs"):
         "updated_at": snap["updated_at"],
         "item_count": len(snap["items"]),
         "model_count": len(ctx["groups"]),
-        "shops": [{k: h[k] for k in ("id", "name", "count", "status")} for h in snap["shops"]],
+        # errors says why a shop came back short (HTTP 403, no products
+        # found, ...); without it the reason was only in that run's log.
+        "shops": [{k: h.get(k, []) for k in ("id", "name", "count", "status", "errors")}
+                  for h in snap["shops"]],
     }
     models_out = []
     for key, g in sorted(ctx["groups"].items(), key=lambda kv: kv[1]["model"]):

@@ -207,6 +207,9 @@ class EndToEnd(unittest.TestCase):
             self.assertEqual(len(m["history"]), 2)
             with open(os.path.join(tmp, "docs", "prices.csv"), encoding="utf-8-sig") as f:
                 self.assertTrue(f.readline().startswith("shop,category,model"))
+            with open(os.path.join(tmp, "docs", "latest.json"), encoding="utf-8") as f:
+                shops = {x["id"]: x for x in json.load(f)["shops"]}
+            self.assertIn("HTTP 503", shops["down"]["errors"][0])  # the reason is kept
         PAGES["https://a.vn/dt"] = fixture("cards.html")
 
     def test_watch_match_is_exact_enough(self):
@@ -237,3 +240,29 @@ class ShopsFile(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NamesWithPrices(unittest.TestCase):
+    def test_prices_cut_from_card_names(self):
+        self.assertEqual(parse.clean_name("iPad (A16) 11 inch Wi-Fi 256GB 14.690.000₫ 14.990.000₫"),
+                         "iPad (A16) 11 inch Wi-Fi 256GB")
+        self.assertEqual(parse.clean_name("Apple iPad A16 WiFi 128G Blue 128 GB 11.990.000 ₫ 13.790.000 ₫ -13%"),
+                         "Apple iPad A16 WiFi 128G Blue 128 GB")
+        self.assertEqual(parse.clean_name("Samsung Galaxy S25 Ultra 12GB 256GB"), "Samsung Galaxy S25 Ultra 12GB 256GB")
+
+    def test_same_ipad_matches_across_shops_after_cleaning(self):
+        a = models.model_key(parse.clean_name("iPad (A16) 11 inch Wi-Fi 256GB 14.690.000₫ 14.990.000₫"))
+        b = models.model_key("iPad A16 11 inch Wi-Fi 256GB")
+        self.assertNotRegex(a, r"\d{3} \d{3}")
+        self.assertEqual(a.split("|")[1], "256gb")
+        self.assertEqual(a, models.model_key("iPad (A16) 11 inch Wi-Fi 256GB"))
+        self.assertTrue(b)
+
+    def test_vague_names_are_reported(self):
+        page = """<div class=c><a href="/p/1"><h3>256GB</h3></a><span>9.990.000₫</span></div>
+                  <div class=c><a href="/p/2"><h3>Samsung Galaxy A56 8GB 256GB</h3></a><span>9.490.000₫</span></div>"""
+        shops = [{"id": "v", "name": "V", "parser": "auto", "pages": {"phone": ["https://v.vn/dt"]}}]
+        snap = collect.collect(shops, workers=1, fetcher=lambda u: page, browser_fetcher=fake_browser)
+        h = snap["shops"][0]
+        self.assertEqual(h["count"], 1)
+        self.assertTrue(any("1 item(s) skipped" in e for e in h["errors"]))

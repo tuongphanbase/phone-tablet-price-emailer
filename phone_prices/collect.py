@@ -54,9 +54,13 @@ def collect(shops, workers=8, fetcher=fetch.fetch_http, browser_fetcher=fetch.fe
             h["errors"].append(f"{category}: no products found")
             continue
         h["ok_pages"] += 1
+        too_vague = 0
         for p in found[:MAX_ITEMS_PER_PAGE]:
             ident = (shop_id, p.url or p.name)
-            if ident in seen or len(models.model_name(p.name)) < 3:  # e.g. a bare "256GB" variant
+            if ident in seen:
+                continue
+            if len(models.model_name(p.name)) < 3:  # e.g. a bare "256GB" variant
+                too_vague += 1
                 continue
             seen.add(ident)
             items.append({
@@ -68,6 +72,8 @@ def collect(shops, workers=8, fetcher=fetch.fetch_http, browser_fetcher=fetch.fe
                 "key": models.model_key(p.name),
             })
             h["count"] += 1
+        if too_vague:
+            h["errors"].append(f"{category}: {too_vague} item(s) skipped, name too short to tell the model")
 
     for h in health.values():
         h["status"] = "ok" if h["ok_pages"] == h["pages"] and h["pages"] else ("partial" if h["ok_pages"] else "failed")

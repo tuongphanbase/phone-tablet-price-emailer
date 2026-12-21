@@ -86,8 +86,20 @@ def parse_price(value):
     return n if MIN_PRICE <= n <= MAX_PRICE else None
 
 
+# A discount badge left at the end of a name once its prices are cut off,
+# e.g. "... 128 GB -13%".
+TRAILING_BADGE_RE = re.compile(r"(?:\s+-?\d{1,2}\s*%)+$")
+
+
 def clean_name(name):
+    """Card text often runs on into the card's prices ("iPad (A16) 11 inch
+    Wi-Fi 11.890.000₫ 12.390.000₫", "... 128 GB 11.990.000 ₫ 13.790.000 ₫
+    -13%"). Those digits then became part of the model ("Apple iPad 11 11
+    890 000 12 390 000"), so the same device never matched across shops.
+    Keep only the text before the first price."""
     name = re.sub(r"\s+", " ", str(name or "")).strip()
+    name = PRICE_TEXT_RE.split(name, 1)[0].strip()
+    name = TRAILING_BADGE_RE.sub("", name).strip(" -|–—")
     return name[:160]
 
 
