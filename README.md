@@ -91,3 +91,7 @@ pages, model matching, price history, the email and the dashboard files.
 - `phone_prices/sent.py` — remembers recent emails so the same news is not sent twice
 - `phone_prices/report.py` — the email sections and the dashboard files
 - `docs/` — the dashboard
+
+## Saved source pages
+
+`tests/fixtures/sources/` holds saved copies of the real pages the bot reads, and `tests/test_source_samples.py` checks the bot still reads them, offline, on every push. The **Check sources** workflow fetches fresh copies every day (no email, no secrets) and turns red when a site changes its layout, before the bot sends a wrong or empty email. Run it by hand with **save** ticked to replace the saved copies; `python tools/capture_sources.py` does the same locally.
