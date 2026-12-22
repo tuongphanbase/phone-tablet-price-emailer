@@ -9,6 +9,9 @@ import html
 import io
 import json
 import os
+from statistics import median
+
+import botchart
 
 from . import history as hist
 
@@ -41,7 +44,9 @@ def table(headers, rows, align=None):
         "<tr>" + "".join(f'<td style="text-align:{a};padding:7px 10px;border-bottom:1px solid #E2E4E8;font-size:13px;color:#1D2129;vertical-align:top{";white-space:nowrap" if a == "right" else ""}">{c}</td>'
                          for c, a in zip(r, align)) + "</tr>"
         for r in rows)
-    return f'<table style="border-collapse:collapse;width:100%;border:1px solid #E2E4E8">{th and "<tr>" + th + "</tr>"}{body}</table>'
+    # Wider than a phone: the table scrolls sideways instead of shrinking the whole email.
+    return ('<div style="overflow-x:auto;-webkit-overflow-scrolling:touch">'
+            f'<table style="border-collapse:collapse;width:100%;border:1px solid #E2E4E8">{th and "<tr>" + th + "</tr>"}{body}</table></div>')
 
 
 # ------------------------------------------------------------- watchlist
@@ -86,7 +91,64 @@ def news_keys(ctx):
     return keys
 
 
+# ----------------------------------------------------------------- chart
+
+CHART_DAYS = 90        # watched models
+CHART_DROP_DAYS = 30   # biggest cuts
+CHART_PANELS = 6
+CHART_MAX_RATIO = 2    # a price twice or half the usual one is a misread or another product
+
+
+def _believable(rows):
+    """History rows [day, price, ...] without the misreads: an S25 Ultra at
+    2,974,000 between months of 24-25 million would flatten the whole chart."""
+    if not rows:
+        return []
+    usual = median(r[1] for r in rows)
+    return [r[:2] for r in rows if usual / CHART_MAX_RATIO < r[1] < usual * CHART_MAX_RATIO]
+
+
+def history_chart(ctx):
+    """The watched models (cheapest shop, 90 days), then the listings whose
+    price fell the most in 30 days. Only rows of price changes are stored, so a
+    price holds until the next row. Returns botchart.email_chart()'s
+    {"png", "html", "text"}."""
+    today, history = ctx["today"], ctx["history"]
+    watched, keys = [], set()
+    for w in ctx["watchlist"]:
+        for g in watch_matches(w, ctx["groups"]):
+            if g["key"] in keys:
+                continue
+            keys.add(g["key"])
+            rows = history["models"].get(g["key"], {}).get("best", [])
+            watched.append(botchart.panel(g["model"], _believable(rows), unit="₫", days=CHART_DAYS, today=today,
+                                          step=True, good="down", detail=g["offers"][0]["shop_name"]))
+    watched = botchart.enough(watched)
+
+    drops = {}
+    for it in ctx["snapshot"]["items"]:
+        rows = _believable(history["items"].get(hist.item_id(it), {}).get("prices", []))
+        if not rows or rows[-1][1] != it["price"]:
+            continue  # today's own price is the odd one
+        p = botchart.panel(it.get("model") or it["name"], rows, unit="₫", days=CHART_DROP_DAYS,
+                           today=today, step=True, good="down", detail=it["shop_name"])
+        # One panel per model: the shop that cut its price the most.
+        if p and p["pct"] and p["pct"] < 0 and it["key"] not in keys:
+            if it["key"] not in drops or p["pct"] < drops[it["key"]]["pct"]:
+                drops[it["key"]] = p
+    drops = sorted(drops.values(), key=lambda p: p["pct"])[:max(2, CHART_PANELS - len(watched))]
+    note = f"Các máy giảm giá nhiều nhất trong {CHART_DROP_DAYS} ngày"
+    note += ", sau các máy bạn theo dõi (giá rẻ nhất)." if watched else "."
+    return botchart.email_chart("pricechart", watched + drops, note=note)
+
+
 # --------------------------------------------------------------- sections
+
+
+def section_chart(ctx):
+    chart = ctx.get("chart")
+    return ("Biểu đồ thay đổi giá", chart["html"], "\n".join(chart["text"])) if chart else None
+
 
 def section_watch(ctx):
     rows, text = [], []
@@ -113,8 +175,8 @@ def section_drops(ctx):
     if not drops:
         return None
     rows = [[link(c["item"]) + f"<br><small>{esc(c['item']['shop_name'])}</small>", vnd(c["before"]),
-             f"<b>{vnd(c['after'])}</b>", f'<b style="color:{GOOD}">{c["pct"]:.1f}%</b>'] for c in drops]
-    text = "\n".join(f"- {c['item']['name']} ({c['item']['shop_name']}): {vnd(c['before'])} -> {vnd(c['after'])} ({c['pct']:.1f}%)"
+             f"<b>{vnd(c['after'])}</b>", f'<b style="color:{GOOD}">{botchart.fmt(c["pct"], 1)}%</b>'] for c in drops]
+    text = "\n".join(f"- {c['item']['name']} ({c['item']['shop_name']}): {vnd(c['before'])} -> {vnd(c['after'])} ({botchart.fmt(c['pct'], 1)}%)"
                      for c in drops)
     return (f"Giảm giá từ {MIN_DROP_PCT:g}% trở lên",
             table(["Sản phẩm", "Trước", "Bây giờ", "Thay đổi"], rows, ["left", "right", "right", "right"]), text)
@@ -153,7 +215,7 @@ def section_shops(ctx):
                                              ["left", "right", "center", "left"]), "\n".join(text))
 
 
-SECTIONS = [section_watch, section_drops, section_compare, section_shops]
+SECTIONS = [section_watch, section_chart, section_drops, section_compare, section_shops]
 
 
 def build_email(ctx):

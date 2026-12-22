@@ -136,8 +136,12 @@ def cmd_generate():
         f.write(fingerprint)
     sent.save(sent.record(last, news, utc_now, today), SENT_FILE)
 
+    ctx["chart"] = report.history_chart(ctx)
     subject, body_html, body_text = report.build_email(ctx)
     os.makedirs(EMAIL_DIR)
+    if ctx["chart"]["png"]:
+        with open(os.path.join(EMAIL_DIR, "chart.png"), "wb") as f:
+            f.write(ctx["chart"]["png"])
     for name, content in (("subject.txt", subject), ("body.html", body_html), ("body.txt", body_text)):
         with open(os.path.join(EMAIL_DIR, name), "w", encoding="utf-8") as f:
             f.write(content)
@@ -154,8 +158,13 @@ def cmd_send():
         sys.exit("GMAIL_ADDRESS and GMAIL_APP_PASSWORD must be set to send.")
     recipient = os.environ.get("PHONE_RECIPIENT") or sender
     draft = botkit.read_draft(EMAIL_DIR, meta=None)
+    images = []
+    chart_path = os.path.join(EMAIL_DIR, "chart.png")  # EMAIL_DIR is emptied by every generate
+    if os.path.exists(chart_path):
+        with open(chart_path, "rb") as f:
+            images.append(("pricechart", f.read(), "bieu-do.png"))
     msg = botkit.build_email(draft["subject"], sender, recipient, draft["text"], draft["html"],
-                             charset="utf-8")
+                             charset="utf-8", inline_images=images)
     botkit.send_email(msg, sender, password, botkit.split_recipients(recipient))
     print(f"Sent to {recipient}")
 

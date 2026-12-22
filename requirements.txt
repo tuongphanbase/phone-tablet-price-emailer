@@ -1,4 +1,5 @@
 requests>=2.31
 beautifulsoup4>=4.12
+matplotlib>=3.8
 # Optional: only shops marked "browser": true in shops.json need it.
 playwright>=1.44

@@ -5,6 +5,9 @@ same model across shops, remembers the price history and emails you:
 
 - **the models you follow** (`watchlist.json`), with the cheapest shop and a
   mark when the price reaches the target you set;
+- **a history chart**: each watched model's cheapest price over the last 90
+  days, then the listings whose price fell the most in 30 days, six rows in all (an inline PNG
+  from `botchart.py`, shared with the other bots; Gmail removes SVG);
 - **price drops** of 3% or more since the last change;
 - **a comparison** of models sold by two or more shops (cheapest, dearest, difference);
 - **the state of every shop**, so you can see when a shop's page changed and
