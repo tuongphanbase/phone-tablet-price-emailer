@@ -1,9 +1,9 @@
 {
  "repo": "phone-tablet-price-emailer",
  "status": "ok",
- "updated_at": "2026-12-21T21:22:46+00:00",
- "item_count": 423,
- "model_count": 168,
+ "updated_at": "2026-12-22T07:08:02+00:00",
+ "item_count": 488,
+ "model_count": 196,
  "shops": [
   {
    "id": "tgdd",
@@ -28,10 +28,9 @@
   {
    "id": "cellphones",
    "name": "CellphoneS",
-   "count": 16,
-   "status": "partial",
+   "count": 36,
+   "status": "ok",
    "errors": [
-    "phone: parse error IndexError",
     "tablet: 1 item(s) skipped, name too short to tell the model"
    ]
   },
@@ -74,12 +73,9 @@
   {
    "id": "nguyenkim",
    "name": "Nguyễn Kim",
-   "count": 0,
-   "status": "failed",
-   "errors": [
-    "phone: no products found",
-    "tablet: no products found"
-   ]
+   "count": 46,
+   "status": "ok",
+   "errors": []
   },
   {
    "id": "mediamart",
@@ -142,7 +138,7 @@
   {
    "id": "didongthongminh",
    "name": "Di Động Thông Minh",
-   "count": 36,
+   "count": 35,
    "status": "ok",
    "errors": []
   },
@@ -152,8 +148,8 @@
    "count": 0,
    "status": "failed",
    "errors": [
-    "phone: browser: TimeoutError",
-    "tablet: browser: TimeoutError"
+    "phone: no products found",
+    "tablet: no products found"
    ]
   },
   {
