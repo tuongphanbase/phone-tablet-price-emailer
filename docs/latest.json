@@ -1,9 +1,9 @@
 {
  "repo": "phone-tablet-price-emailer",
  "status": "ok",
- "updated_at": "2026-12-22T07:08:02+00:00",
- "item_count": 488,
- "model_count": 196,
+ "updated_at": "2026-12-22T19:43:09+00:00",
+ "item_count": 535,
+ "model_count": 206,
  "shops": [
   {
    "id": "tgdd",
@@ -40,18 +40,16 @@
    "count": 0,
    "status": "failed",
    "errors": [
-    "phone: no products found",
-    "tablet: no products found"
+    "phone: browser: HTTP 403",
+    "tablet: browser: HTTP 403"
    ]
   },
   {
    "id": "hoangha",
    "name": "Hoàng Hà Mobile",
-   "count": 20,
-   "status": "partial",
-   "errors": [
-    "tablet: HTTP 404"
-   ]
+   "count": 40,
+   "status": "ok",
+   "errors": []
   },
   {
    "id": "didongviet",
@@ -64,18 +62,21 @@
    "id": "viettelstore",
    "name": "Viettel Store",
    "count": 0,
-   "status": "partial",
+   "status": "failed",
    "errors": [
-    "phone: no products found",
-    "tablet: 1 item(s) skipped, name too short to tell the model"
+    "phone: browser: HTTP 403",
+    "tablet: browser: HTTP 403"
    ]
   },
   {
    "id": "nguyenkim",
    "name": "Nguyễn Kim",
-   "count": 46,
-   "status": "ok",
-   "errors": []
+   "count": 0,
+   "status": "failed",
+   "errors": [
+    "phone: no products found (\"\", 0 prices in 0 characters)",
+    "tablet: no products found (\"\", 0 prices in 0 characters)"
+   ]
   },
   {
    "id": "mediamart",
@@ -118,27 +119,21 @@
   {
    "id": "clickbuy",
    "name": "Clickbuy",
-   "count": 0,
-   "status": "failed",
-   "errors": [
-    "phone: no products found",
-    "tablet: HTTP 404"
-   ]
+   "count": 40,
+   "status": "ok",
+   "errors": []
   },
   {
    "id": "bachlong",
    "name": "Bạch Long Mobile",
-   "count": 0,
-   "status": "failed",
-   "errors": [
-    "phone: no products found",
-    "tablet: no products found"
-   ]
+   "count": 20,
+   "status": "ok",
+   "errors": []
   },
   {
    "id": "didongthongminh",
    "name": "Di Động Thông Minh",
-   "count": 35,
+   "count": 48,
    "status": "ok",
    "errors": []
   },
@@ -148,8 +143,8 @@
    "count": 0,
    "status": "failed",
    "errors": [
-    "phone: no products found",
-    "tablet: no products found"
+    "phone: browser: HTTP 403",
+    "tablet: browser: HTTP 403"
    ]
   },
   {
