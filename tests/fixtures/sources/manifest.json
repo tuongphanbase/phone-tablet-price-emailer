@@ -1,0 +1,543 @@
+{
+ "captured_at": "2026-12-22T08:06:28Z",
+ "checks": {
+  "24hstore phone 1": {
+   "error": null,
+   "requests": [
+    "GET https://24hstore.vn/dien-thoai"
+   ],
+   "seconds": 1.4,
+   "status": "answered"
+  },
+  "24hstore tablet 1": {
+   "error": null,
+   "requests": [
+    "GET https://24hstore.vn/may-tinh-bang"
+   ],
+   "seconds": 1.3,
+   "status": "answered"
+  },
+  "bachlong phone 1": {
+   "error": null,
+   "requests": [
+    "GET https://bachlongmobile.com/dien-thoai/"
+   ],
+   "seconds": 2.1,
+   "status": "answered"
+  },
+  "bachlong tablet 1": {
+   "error": null,
+   "requests": [
+    "GET https://bachlongmobile.com/may-tinh-bang/"
+   ],
+   "seconds": 1.8,
+   "status": "answered"
+  },
+  "cellphones phone 1": {
+   "error": null,
+   "requests": [
+    "GET https://cellphones.com.vn/mobile.html"
+   ],
+   "seconds": 1.3,
+   "status": "answered"
+  },
+  "cellphones tablet 1": {
+   "error": null,
+   "requests": [
+    "GET https://cellphones.com.vn/tablet.html"
+   ],
+   "seconds": 1.3,
+   "status": "answered"
+  },
+  "clickbuy phone 1": {
+   "error": null,
+   "requests": [
+    "GET https://clickbuy.com.vn/dien-thoai"
+   ],
+   "seconds": 0.8,
+   "status": "answered"
+  },
+  "clickbuy tablet 1": {
+   "error": "RuntimeError: HTTP 404",
+   "requests": [
+    "GET https://clickbuy.com.vn/may-tinh-bang"
+   ],
+   "seconds": 1.8,
+   "status": "unreachable"
+  },
+  "didongthongminh phone 1": {
+   "error": null,
+   "requests": [
+    "GET https://didongthongminh.vn/dien-thoai"
+   ],
+   "seconds": 1.3,
+   "status": "answered"
+  },
+  "didongthongminh tablet 1": {
+   "error": null,
+   "requests": [
+    "GET https://didongthongminh.vn/may-tinh-bang"
+   ],
+   "seconds": 1.3,
+   "status": "answered"
+  },
+  "didongviet phone 1": {
+   "error": null,
+   "requests": [
+    "CALL browser_page https://didongviet.vn/dien-thoai.html"
+   ],
+   "seconds": 10.1,
+   "status": "answered"
+  },
+  "didongviet tablet 1": {
+   "error": null,
+   "requests": [
+    "CALL browser_page https://didongviet.vn/may-tinh-bang.html"
+   ],
+   "seconds": 10.0,
+   "status": "answered"
+  },
+  "dmx phone 1": {
+   "error": "RuntimeError: ConnectTimeout",
+   "requests": [],
+   "seconds": 85.3,
+   "status": "unreachable"
+  },
+  "dmx tablet 1": {
+   "error": "RuntimeError: ConnectTimeout",
+   "requests": [],
+   "seconds": 84.9,
+   "status": "unreachable"
+  },
+  "fptshop phone 1": {
+   "error": null,
+   "requests": [
+    "CALL browser_page https://fptshop.com.vn/dien-thoai"
+   ],
+   "seconds": 22.3,
+   "status": "answered"
+  },
+  "fptshop tablet 1": {
+   "error": null,
+   "requests": [
+    "CALL browser_page https://fptshop.com.vn/may-tinh-bang"
+   ],
+   "seconds": 22.1,
+   "status": "answered"
+  },
+  "hnam phone 1": {
+   "error": "RuntimeError: HTTP 522",
+   "requests": [
+    "GET https://www.hnammobile.com/dien-thoai"
+   ],
+   "seconds": 67.9,
+   "status": "unreachable"
+  },
+  "hnam tablet 1": {
+   "error": "RuntimeError: HTTP 522",
+   "requests": [
+    "GET https://www.hnammobile.com/may-tinh-bang"
+   ],
+   "seconds": 67.7,
+   "status": "unreachable"
+  },
+  "hoangha phone 1": {
+   "error": null,
+   "requests": [
+    "GET https://hoanghamobile.com/dien-thoai-di-dong"
+   ],
+   "seconds": 1.4,
+   "status": "answered"
+  },
+  "hoangha tablet 1": {
+   "error": "RuntimeError: HTTP 404",
+   "requests": [
+    "GET https://hoanghamobile.com/may-tinh-bang"
+   ],
+   "seconds": 1.1,
+   "status": "unreachable"
+  },
+  "mediamart phone 1": {
+   "error": null,
+   "requests": [
+    "GET https://mediamart.vn/smartphones"
+   ],
+   "seconds": 1.7,
+   "status": "answered"
+  },
+  "mediamart tablet 1": {
+   "error": null,
+   "requests": [
+    "GET https://mediamart.vn/may-tinh-bang"
+   ],
+   "seconds": 1.8,
+   "status": "answered"
+  },
+  "minhtuan phone 1": {
+   "error": null,
+   "requests": [
+    "GET https://minhtuanmobile.com/dien-thoai/"
+   ],
+   "seconds": 2.1,
+   "status": "answered"
+  },
+  "minhtuan tablet 1": {
+   "error": null,
+   "requests": [
+    "GET https://minhtuanmobile.com/may-tinh-bang/"
+   ],
+   "seconds": 2.0,
+   "status": "answered"
+  },
+  "nguyenkim phone 1": {
+   "error": null,
+   "requests": [
+    "GET https://www.nguyenkim.com/dien-thoai-di-dong/"
+   ],
+   "seconds": 4.9,
+   "status": "answered"
+  },
+  "nguyenkim tablet 1": {
+   "error": null,
+   "requests": [
+    "GET https://www.nguyenkim.com/may-tinh-bang/"
+   ],
+   "seconds": 3.3,
+   "status": "answered"
+  },
+  "phongvu phone 1": {
+   "error": null,
+   "requests": [
+    "CALL browser_page https://phongvu.vn/c/dien-thoai"
+   ],
+   "seconds": 22.2,
+   "status": "answered"
+  },
+  "phongvu tablet 1": {
+   "error": null,
+   "requests": [
+    "CALL browser_page https://phongvu.vn/c/may-tinh-bang"
+   ],
+   "seconds": 22.1,
+   "status": "answered"
+  },
+  "shopdunk phone 1": {
+   "error": null,
+   "requests": [
+    "GET https://shopdunk.com/iphone"
+   ],
+   "seconds": 2.0,
+   "status": "answered"
+  },
+  "shopdunk tablet 1": {
+   "error": null,
+   "requests": [
+    "GET https://shopdunk.com/ipad"
+   ],
+   "seconds": 1.6,
+   "status": "answered"
+  },
+  "tgdd phone 1": {
+   "error": "RuntimeError: ConnectTimeout",
+   "requests": [],
+   "seconds": 85.0,
+   "status": "unreachable"
+  },
+  "tgdd tablet 1": {
+   "error": "RuntimeError: ConnectTimeout",
+   "requests": [],
+   "seconds": 85.0,
+   "status": "unreachable"
+  },
+  "tiki phone 1": {
+   "error": "RuntimeError: HTTP 403",
+   "requests": [
+    "GET https://tiki.vn/api/personalish/v1/blocks/listings?limit=40&category=1795&page=1&sort=top_seller"
+   ],
+   "seconds": 0.7,
+   "status": "unreachable"
+  },
+  "tiki tablet 1": {
+   "error": "RuntimeError: HTTP 403",
+   "requests": [
+    "GET https://tiki.vn/api/personalish/v1/blocks/listings?limit=40&category=1794&page=1&sort=top_seller"
+   ],
+   "seconds": 0.7,
+   "status": "unreachable"
+  },
+  "viettelstore phone 1": {
+   "error": null,
+   "requests": [
+    "GET https://viettelstore.vn/dien-thoai"
+   ],
+   "seconds": 0.5,
+   "status": "answered"
+  },
+  "viettelstore tablet 1": {
+   "error": null,
+   "requests": [
+    "GET https://viettelstore.vn/may-tinh-bang"
+   ],
+   "seconds": 0.4,
+   "status": "answered"
+  }
+ },
+ "responses": {
+  "CALL browser_page https://didongviet.vn/dien-thoai.html": {
+   "call": "browser_page",
+   "file": "007-browser_page-didongviet-vn-dien-thoai-html.html.gz",
+   "status": 200
+  },
+  "CALL browser_page https://didongviet.vn/may-tinh-bang.html": {
+   "call": "browser_page",
+   "file": "008-browser_page-didongviet-vn-may-tinh-bang-html.html.gz",
+   "status": 200
+  },
+  "CALL browser_page https://fptshop.com.vn/dien-thoai": {
+   "call": "browser_page",
+   "file": "003-browser_page-fptshop-com-vn-dien-thoai.html.gz",
+   "status": 200
+  },
+  "CALL browser_page https://fptshop.com.vn/may-tinh-bang": {
+   "call": "browser_page",
+   "file": "004-browser_page-fptshop-com-vn-may-tinh-bang.html.gz",
+   "status": 200
+  },
+  "CALL browser_page https://phongvu.vn/c/dien-thoai": {
+   "call": "browser_page",
+   "file": "029-browser_page-phongvu-vn-c-dien-thoai.html.gz",
+   "status": 200
+  },
+  "CALL browser_page https://phongvu.vn/c/may-tinh-bang": {
+   "call": "browser_page",
+   "file": "030-browser_page-phongvu-vn-c-may-tinh-bang.html.gz",
+   "status": 200
+  },
+  "GET https://24hstore.vn/dien-thoai": {
+   "encoding": "UTF-8",
+   "file": "015-24hstore-vn-dien-thoai.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=UTF-8"
+   },
+   "status": 200,
+   "url": "https://24hstore.vn/dien-thoai"
+  },
+  "GET https://24hstore.vn/may-tinh-bang": {
+   "encoding": "UTF-8",
+   "file": "016-24hstore-vn-may-tinh-bang.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=UTF-8"
+   },
+   "status": 200,
+   "url": "https://24hstore.vn/may-tinh-bang"
+  },
+  "GET https://bachlongmobile.com/dien-thoai/": {
+   "encoding": "utf-8",
+   "file": "025-bachlongmobile-com-dien-thoai.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://bachlongmobile.com/dien-thoai/"
+  },
+  "GET https://bachlongmobile.com/may-tinh-bang/": {
+   "encoding": "utf-8",
+   "file": "026-bachlongmobile-com-may-tinh-bang.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://bachlongmobile.com/may-tinh-bang/"
+  },
+  "GET https://cellphones.com.vn/mobile.html": {
+   "encoding": "utf-8",
+   "file": "001-cellphones-com-vn-mobile-html.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://cellphones.com.vn/mobile.html"
+  },
+  "GET https://cellphones.com.vn/tablet.html": {
+   "encoding": "utf-8",
+   "file": "002-cellphones-com-vn-tablet-html.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://cellphones.com.vn/tablet.html"
+  },
+  "GET https://clickbuy.com.vn/dien-thoai": {
+   "encoding": "utf-8",
+   "file": "023-clickbuy-com-vn-dien-thoai.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://clickbuy.com.vn/dien-thoai"
+  },
+  "GET https://clickbuy.com.vn/may-tinh-bang": {
+   "encoding": "utf-8",
+   "file": "024-clickbuy-com-vn-may-tinh-bang.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 404,
+   "url": "https://clickbuy.com.vn/may-tinh-bang"
+  },
+  "GET https://didongthongminh.vn/dien-thoai": {
+   "encoding": "utf-8",
+   "file": "027-didongthongminh-vn-dien-thoai.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://didongthongminh.vn/dien-thoai"
+  },
+  "GET https://didongthongminh.vn/may-tinh-bang": {
+   "encoding": "utf-8",
+   "file": "028-didongthongminh-vn-may-tinh-bang.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://didongthongminh.vn/may-tinh-bang"
+  },
+  "GET https://hoanghamobile.com/dien-thoai-di-dong": {
+   "encoding": "utf-8",
+   "file": "005-hoanghamobile-com-dien-thoai-di-dong.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://hoanghamobile.com/dien-thoai-di-dong"
+  },
+  "GET https://hoanghamobile.com/may-tinh-bang": {
+   "encoding": "utf-8",
+   "file": "006-hoanghamobile-com-may-tinh-bang.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 404,
+   "url": "https://hoanghamobile.com/may-tinh-bang"
+  },
+  "GET https://mediamart.vn/may-tinh-bang": {
+   "encoding": "utf-8",
+   "file": "014-mediamart-vn-may-tinh-bang.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://mediamart.vn/may-tinh-bang"
+  },
+  "GET https://mediamart.vn/smartphones": {
+   "encoding": "utf-8",
+   "file": "013-mediamart-vn-smartphones.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://mediamart.vn/smartphones"
+  },
+  "GET https://minhtuanmobile.com/dien-thoai/": {
+   "encoding": "UTF-8",
+   "file": "019-minhtuanmobile-com-dien-thoai.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=UTF-8"
+   },
+   "status": 200,
+   "url": "https://minhtuanmobile.com/dien-thoai/"
+  },
+  "GET https://minhtuanmobile.com/may-tinh-bang/": {
+   "encoding": "UTF-8",
+   "file": "020-minhtuanmobile-com-may-tinh-bang.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=UTF-8"
+   },
+   "status": 200,
+   "url": "https://minhtuanmobile.com/may-tinh-bang/"
+  },
+  "GET https://shopdunk.com/ipad": {
+   "encoding": "utf-8",
+   "file": "018-shopdunk-com-ipad.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://shopdunk.com/ipad"
+  },
+  "GET https://shopdunk.com/iphone": {
+   "encoding": "utf-8",
+   "file": "017-shopdunk-com-iphone.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://shopdunk.com/iphone"
+  },
+  "GET https://tiki.vn/api/personalish/v1/blocks/listings?limit=40&category=1794&page=1&sort=top_seller": {
+   "encoding": null,
+   "file": "032-tiki-vn-api-personalish-v1-blocks-listings.bin.gz",
+   "headers": {},
+   "status": 403,
+   "url": "https://tiki.vn/api/personalish/v1/blocks/listings?limit=40&category=1794&page=1&sort=top_seller"
+  },
+  "GET https://tiki.vn/api/personalish/v1/blocks/listings?limit=40&category=1795&page=1&sort=top_seller": {
+   "encoding": null,
+   "file": "031-tiki-vn-api-personalish-v1-blocks-listings.bin.gz",
+   "headers": {},
+   "status": 403,
+   "url": "https://tiki.vn/api/personalish/v1/blocks/listings?limit=40&category=1795&page=1&sort=top_seller"
+  },
+  "GET https://viettelstore.vn/dien-thoai": {
+   "encoding": "utf-8",
+   "file": "009-viettelstore-vn-dien-thoai.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://viettelstore.vn/dien-thoai"
+  },
+  "GET https://viettelstore.vn/may-tinh-bang": {
+   "encoding": "utf-8",
+   "file": "010-viettelstore-vn-may-tinh-bang.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://viettelstore.vn/may-tinh-bang"
+  },
+  "GET https://www.hnammobile.com/dien-thoai": {
+   "encoding": null,
+   "file": "021-www-hnammobile-com-dien-thoai.bin.gz",
+   "headers": {},
+   "status": 522,
+   "url": "https://www.hnammobile.com/dien-thoai"
+  },
+  "GET https://www.hnammobile.com/may-tinh-bang": {
+   "encoding": null,
+   "file": "022-www-hnammobile-com-may-tinh-bang.bin.gz",
+   "headers": {},
+   "status": 522,
+   "url": "https://www.hnammobile.com/may-tinh-bang"
+  },
+  "GET https://www.nguyenkim.com/dien-thoai-di-dong/": {
+   "encoding": "utf-8",
+   "file": "011-www-nguyenkim-com-dien-thoai-c.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://www.nguyenkim.com/dien-thoai.c"
+  },
+  "GET https://www.nguyenkim.com/may-tinh-bang/": {
+   "encoding": "utf-8",
+   "file": "012-www-nguyenkim-com-may-tinh-bang-c.html.gz",
+   "headers": {
+    "content-type": "text/html; charset=utf-8"
+   },
+   "status": 200,
+   "url": "https://www.nguyenkim.com/may-tinh-bang.c"
+  }
+ }
+}
