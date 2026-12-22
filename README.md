@@ -31,6 +31,11 @@ parser finds products in three ways, so it works on most shop pages:
 2. product data embedded as JSON in the page (e.g. Next.js `__NEXT_DATA__`);
 3. product cards in the HTML (a link with a name next to a "₫" price).
 
+A shop that gives nothing says why in the shop list of the email and in
+`docs/latest.json`: an HTTP error, or the title of the page it got and how
+many prices that page shows (0 prices usually means a bot check or a page
+that needs the browser).
+
 If a shop draws its products with JavaScript, add `"browser": true`. If
 `auto` picks the wrong things, add CSS `selectors` (see the help at the top
 of `shops.json`). For a shop with its own API, write a small parser in

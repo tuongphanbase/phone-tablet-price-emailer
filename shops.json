@@ -5,7 +5,7 @@
     "parser: 'auto' tries JSON-LD, then JSON embedded in the page, then product cards in the HTML.",
     "        'tiki' uses Tiki's public JSON listing API.",
     "browser: true loads the page in headless Chromium first (for shops that draw products with JavaScript).",
-    "selectors (optional): CSS selectors {card, name, price, link} when 'auto' picks the wrong things.",
+    "selectors (optional): CSS selectors {card, name, price, old_price, link} when 'auto' picks the wrong things.",
     "enabled: false keeps a shop in the list without fetching it."
   ],
   "shops": [
@@ -41,7 +41,7 @@
       "id": "hoangha", "name": "Hoàng Hà Mobile", "parser": "auto",
       "pages": {
         "phone": ["https://hoanghamobile.com/dien-thoai-di-dong"],
-        "tablet": ["https://hoanghamobile.com/may-tinh-bang"]
+        "tablet": ["https://hoanghamobile.com/tablet"]
       }
     },
     {
@@ -52,7 +52,7 @@
       }
     },
     {
-      "id": "viettelstore", "name": "Viettel Store", "parser": "auto",
+      "id": "viettelstore", "name": "Viettel Store", "parser": "auto", "browser": true,
       "pages": {
         "phone": ["https://viettelstore.vn/dien-thoai"],
         "tablet": ["https://viettelstore.vn/may-tinh-bang"]
@@ -102,13 +102,14 @@
     },
     {
       "id": "clickbuy", "name": "Clickbuy", "parser": "auto",
+      "selectors": {"card": "a.cb-card", "name": ".cb-card__name", "price": ".cb-card__now", "old_price": ".cb-card__old"},
       "pages": {
         "phone": ["https://clickbuy.com.vn/dien-thoai"],
-        "tablet": ["https://clickbuy.com.vn/may-tinh-bang"]
+        "tablet": ["https://clickbuy.com.vn/tablet"]
       }
     },
     {
-      "id": "bachlong", "name": "Bạch Long Mobile", "parser": "auto",
+      "id": "bachlong", "name": "Bạch Long Mobile", "parser": "auto", "browser": true,
       "pages": {
         "phone": ["https://bachlongmobile.com/dien-thoai/"],
         "tablet": ["https://bachlongmobile.com/may-tinh-bang/"]

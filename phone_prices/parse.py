@@ -103,7 +103,13 @@ def clean_name(name):
     return name[:160]
 
 
+# "iPhone 17 Pro 256GB - Bảo hành 2 năm" is a phone sold with a warranty,
+# not a warranty for sale; Clickbuy ends most of its iPhone names this way.
+WARRANTY_TERM_RE = re.compile(r"\s*[-|–]\s*bảo hành\s+\d+\s*(?:tháng|năm)\b.*$", re.IGNORECASE)
+
+
 def looks_like_device(name):
+    name = WARRANTY_TERM_RE.sub("", name or "")
     if not name or len(name) < 4 or NOT_DEVICE_RE.search(name):
         return False
     return not PROMO_RE.search(PRICE_TEXT_RE.split(name, 1)[0])
@@ -235,33 +241,68 @@ def _card_image(card, base_url):
     return "" if src.startswith("data:") else urljoin(base_url, src)
 
 
+# A price whose "₫" sits in an element of its own: "9.690.000" + <span>₫</span>.
+BARE_PRICE_RE = re.compile(r"^\s*\d{1,3}(?:[.,]\d{3}){1,3}\s*$")
+
+
+def _price_texts(soup):
+    """Every text on the page that is a price, or the number of one whose
+    currency sign is in the element next to it."""
+    for text in soup.find_all(string=lambda t: t and (PRICE_TEXT_RE.search(t) or BARE_PRICE_RE.match(t))):
+        if PRICE_TEXT_RE.search(text):
+            yield text
+            continue
+        el = text.parent
+        for _ in range(2):
+            if el is None:
+                break
+            around = el.get_text(" ", strip=True)
+            if len(around) <= 80 and PRICE_TEXT_RE.search(around):
+                yield text
+                break
+            el = el.parent
+
+
+def _is_link(el):
+    return el.name == "a" and el.get("href") and not el["href"].startswith(("#", "javascript"))
+
+
 def from_cards(soup, base_url, selectors=None):
     """Product cards: with selectors if the shop gives them, else by looking
     for the smallest element that holds one product link and a price."""
     out = []
     if selectors and selectors.get("card"):
         for card in soup.select(selectors["card"]):
-            link = card.select_one(selectors.get("link") or "a[href]")
+            link = card if _is_link(card) else card.select_one(selectors.get("link") or "a[href]")
             name_el = card.select_one(selectors["name"]) if selectors.get("name") else None
             name = name_el.get_text(" ", strip=True) if name_el else _card_name(card, link)
             price_el = card.select_one(selectors["price"]) if selectors.get("price") else None
             prices = [parse_price(price_el.get_text())] if price_el else _card_prices(card)
             prices = [p for p in prices if p]
+            old_el = card.select_one(selectors["old_price"]) if selectors.get("old_price") else None
+            old = parse_price(old_el.get_text()) if old_el else None
             if name and prices:
                 out.append(Product(clean_name(name), prices[0],
                                    urljoin(base_url, link["href"]) if link and link.get("href") else "",
+                                   old_price=old if old and old > prices[0] else None,
                                    image=_card_image(card, base_url)))
-        return out
+        if out:
+            return out
+        # The shop changed its page and the selectors match nothing: look
+        # for cards the general way rather than lose the shop.
 
     seen = set()
-    for text_node in soup.find_all(string=PRICE_TEXT_RE):
+    for text_node in _price_texts(soup):
         el = text_node.parent
-        # Climb until the element also holds a product link (that is the card).
+        # Climb until the element also holds a product link (that is the
+        # card), or is itself one link around the whole card, name included.
         for _ in range(7):
             if el is None or el.name in ("body", "html"):
                 el = None
                 break
-            links = [a for a in el.find_all("a", href=True) if not a["href"].startswith(("#", "javascript"))]
+            links = [a for a in el.find_all("a", href=True) if _is_link(a)]
+            if not links and _is_link(el) and len(clean_name(_card_name(el, None))) >= 4:
+                links = [el]
             if links:
                 break
             el = el.parent
@@ -283,6 +324,20 @@ def from_cards(soup, base_url, selectors=None):
         out.append(Product(clean_name(name), price, urljoin(base_url, links[0]["href"]),
                            old_price=old if old > price else None, image=_card_image(el, base_url)))
     return out
+
+
+def describe_page(html):
+    """What a page without products looked like, in a few words for the shop
+    list: its title and how many prices it shows. That tells a bot check
+    ("Just a moment...") or an empty page from cards the parser can't read."""
+    if not str(html).lstrip().startswith("<"):
+        return f"{len(str(html))} characters, not a web page"
+    soup = BeautifulSoup(html, "html.parser")
+    title = re.sub(r"\s+", " ", soup.title.get_text() if soup.title else "").strip()
+    for tag in soup(["script", "style", "noscript", "template"]):
+        tag.decompose()
+    text = soup.get_text(" ", strip=True)
+    return f'"{title[:40]}", {len(PRICE_TEXT_RE.findall(text))} prices in {len(text)} characters'
 
 
 # ----------------------------------------------------------- the parsers

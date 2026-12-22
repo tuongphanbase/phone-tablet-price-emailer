@@ -333,13 +333,13 @@ class CardParserEdgeCases(unittest.TestCase):
 
 
 class BrowserWaits(unittest.TestCase):
-    def test_networkidle_timeout_keeps_the_page(self):
+    def fetch_one(self, status=None):
         import types
         from unittest import mock
         from phone_prices import fetch
 
         class Page:
-            def goto(self, *a, **k): pass
+            def goto(self, *a, **k): return types.SimpleNamespace(status=status) if status else None
             def wait_for_load_state(self, *a, **k): raise TimeoutError("networkidle")
             def wait_for_function(self, *a, **k): raise TimeoutError("prices")
             mouse = types.SimpleNamespace(wheel=lambda *a: None)
@@ -360,4 +360,68 @@ class BrowserWaits(unittest.TestCase):
         fake.sync_playwright = PW
         with mock.patch.dict(sys.modules, {"playwright": types.ModuleType("playwright"), "playwright.sync_api": fake}):
             out = fetch.fetch_browser_pages(["https://fptshop.com.vn/dien-thoai"])
-        self.assertEqual(out["https://fptshop.com.vn/dien-thoai"], "<html>loaded</html>")
+        return out["https://fptshop.com.vn/dien-thoai"]
+
+    def test_networkidle_timeout_keeps_the_page(self):
+        self.assertEqual(self.fetch_one(), "<html>loaded</html>")
+        self.assertEqual(self.fetch_one(200), "<html>loaded</html>")
+
+    def test_refused_page_is_an_error(self):
+        self.assertEqual(str(self.fetch_one(403)), "browser: HTTP 403")
+
+
+class WholeCardIsALink(unittest.TestCase):
+    """Clickbuy (saved Dec 21, 2026) wraps each card in one <a>, which the
+    card search skipped, so the shop gave no products."""
+
+    def test_with_the_shops_selectors(self):
+        shop = next(s for s in collect.load_shops(os.path.join(ROOT, "shops.json")) if s["id"] == "clickbuy")
+        got = {p.name: p for p in parse.parse_auto(fixture("clickbuy.html"), "https://clickbuy.com.vn/dien-thoai", shop)}
+        note = next(p for n, p in got.items() if "Redmi Note 15" in n)
+        # The price everyone pays, not the lower student or member price.
+        self.assertEqual((note.price, note.old_price), (6090000, 6290000))
+        self.assertTrue(note.url.startswith("https://clickbuy.com.vn/xiaomi-redmi-note-15"))
+        self.assertTrue(any("iPhone 17 Pro 256GB" in n for n in got))  # "... - Bảo hành 2 năm"
+
+    def test_without_selectors_or_when_they_match_nothing(self):
+        for shop in (None, {"selectors": {"card": "li.gone", "name": "h3", "price": "b"}}):
+            found = parse.parse_auto(fixture("clickbuy.html"), "https://clickbuy.com.vn/dien-thoai", shop)
+            self.assertEqual(len(found), 2)
+            self.assertTrue(all(p.url for p in found))
+
+    def test_a_link_around_the_price_only_is_not_the_card(self):
+        page = """<li><h3><a href="/p/1">Samsung Galaxy A56 8GB 256GB</a></h3>
+                  <a href="/p/1" class="price">9.490.000₫</a></li>"""
+        found = parse.parse_auto(page, "https://x.vn/")
+        self.assertEqual([(p.name, p.price) for p in found], [("Samsung Galaxy A56 8GB 256GB", 9490000)])
+
+    def test_warranty_names(self):
+        self.assertTrue(parse.looks_like_device("iPhone Duo 256GB | Bảo hành 12 tháng"))
+        self.assertFalse(parse.looks_like_device("Bảo hành vàng 12 tháng"))
+        self.assertFalse(parse.looks_like_device("Gói bảo hành rơi vỡ iPhone 17"))
+
+
+class CurrencySignInItsOwnElement(unittest.TestCase):
+    def test_split_price(self):
+        page = """<div class=c><a href="/p/1"><h3>Samsung Galaxy A56 8GB 256GB</h3></a>
+                    <div>9.490.000<span>₫</span></div><del>9.990.000<!-- -->&nbsp;<!-- -->₫</del></div>
+                  <div class=c><a href="/p/2"><h3>OPPO Reno16 F 8GB 256GB</h3></a>
+                    <div><b>14.490.000</b> <i>đ</i></div></div>
+                  <p>Hotline 0938.038.038</p><p><a href="/x">Mã 1.234.567</a></p>"""
+        found = {p.name: p for p in parse.parse_auto(page, "https://x.vn/")}
+        self.assertEqual(len(found), 2)
+        a56 = found["Samsung Galaxy A56 8GB 256GB"]
+        self.assertEqual((a56.price, a56.old_price), (9490000, 9990000))
+        self.assertEqual(found["OPPO Reno16 F 8GB 256GB"].price, 14490000)
+
+
+class EmptyPagesSayWhy(unittest.TestCase):
+    def test_reason_has_title_and_price_count(self):
+        shops = [{"id": "v", "name": "V", "parser": "auto", "pages": {"phone": ["https://v.vn/dt"]}}]
+        page = "<html><title>Just a moment...</title><script>var x='9.990.000₫'</script><p>Checking</p></html>"
+        snap = collect.collect(shops, workers=1, fetcher=lambda u: page, browser_fetcher=fake_browser)
+        error = snap["shops"][0]["errors"][0]
+        self.assertIn('no products found ("Just a moment...", 0 prices', error)
+
+    def test_not_a_web_page(self):
+        self.assertIn("not a web page", parse.describe_page('{"data": []}'))

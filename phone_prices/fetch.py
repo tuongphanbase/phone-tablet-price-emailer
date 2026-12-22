@@ -37,6 +37,7 @@ def fetch_http(url, timeout=25, retries=2):
 
 NETWORK_IDLE_MS = 5000
 PRICES_WAIT_MS = 15000
+PRICES_AFTER_SCROLL_MS = 10000
 # True once several prices ("29.990.000₫", "29.990.000 đ") are on the page.
 PRICES_SHOWN_JS = (
     "() => ((document.body && document.body.innerText) || '')"
@@ -45,11 +46,13 @@ PRICES_SHOWN_JS = (
 
 
 def _try_wait(wait):
-    """Runs one optional browser wait; a timeout there is not a failure."""
+    """Runs one optional browser wait; a timeout there is not a failure.
+    Returns whether the wait ended in time."""
     try:
         wait()
+        return True
     except Exception:  # noqa: BLE001 - Playwright's TimeoutError and friends
-        pass
+        return False
 
 
 def fetch_browser_pages(urls, timeout_ms=45000):
@@ -65,7 +68,11 @@ def fetch_browser_pages(urls, timeout_ms=45000):
         for url in urls:
             page = ctx.new_page()
             try:
-                page.goto(url, timeout=timeout_ms, wait_until="domcontentloaded")
+                resp = page.goto(url, timeout=timeout_ms, wait_until="domcontentloaded")
+                # A refusal or a moved page is not a page without products.
+                if resp is not None and resp.status >= 400:
+                    results[url] = RuntimeError(f"browser: HTTP {resp.status}")
+                    continue
                 # Shop pages rarely go fully quiet (chat widgets, trackers
                 # keep a connection open), so waiting for "networkidle" up
                 # to the whole timeout failed FPT Shop and Phong Vu on every
@@ -73,9 +80,11 @@ def fetch_browser_pages(urls, timeout_ms=45000):
                 # already loaded. Wait briefly for it, then for prices to
                 # show, and read whatever is there.
                 _try_wait(lambda: page.wait_for_load_state("networkidle", timeout=NETWORK_IDLE_MS))
-                _try_wait(lambda: page.wait_for_function(PRICES_SHOWN_JS, timeout=PRICES_WAIT_MS))
+                shown = _try_wait(lambda: page.wait_for_function(PRICES_SHOWN_JS, timeout=PRICES_WAIT_MS))
                 page.mouse.wheel(0, 4000)  # some grids load more items on scroll
                 page.wait_for_timeout(1500)
+                if not shown:  # ... and some only start loading then
+                    _try_wait(lambda: page.wait_for_function(PRICES_SHOWN_JS, timeout=PRICES_AFTER_SCROLL_MS))
                 results[url] = page.content()
             except Exception as e:  # noqa: BLE001 - report any browser failure per page
                 results[url] = RuntimeError(f"browser: {type(e).__name__}")

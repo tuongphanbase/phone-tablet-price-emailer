@@ -31,23 +31,14 @@ RECORDED_FUNCTIONS = ["browser_page"]
 with open(os.path.join(ROOT, "shops.json"), encoding="utf-8") as f:
     SHOPS = [s for s in json.load(f)["shops"] if s.get("enabled", True)]
 
-# Pages that already gave no products, or almost none, before these tests
-# (the bot's own shop health said the same on Dec 21, 2026). They are
-# reported as warnings instead of failures until someone fixes their parser,
-# so the daily check only turns red when a shop that worked stops working.
-# Take a page off this list once it works.
+# Shops that have not given products yet (Dec 22, 2026). They are reported
+# as warnings instead of failures; take a shop off this list once it works.
+# Viettel Store and Bach Long draw their products with JavaScript and are
+# opened in the browser since then, which no run has confirmed yet.
 KNOWN_BROKEN = {
-    ("cellphones", "phone"),
-    ("cellphones", "tablet"),
-    ("viettelstore", "phone"),
-    ("viettelstore", "tablet"),
-    ("bachlong", "phone"),
-    ("bachlong", "tablet"),
-    ("fptshop", "phone"),
-    ("fptshop", "tablet"),
-    ("clickbuy", "phone"),
-    ("phongvu", "phone"),
-    ("phongvu", "tablet"),
+    (shop, category)
+    for shop in ("fptshop", "phongvu", "viettelstore", "bachlong")
+    for category in ("phone", "tablet")
 }
 
 

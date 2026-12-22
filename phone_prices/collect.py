@@ -51,7 +51,7 @@ def collect(shops, workers=8, fetcher=fetch.fetch_http, browser_fetcher=fetch.fe
             h["errors"].append(f"{category}: parse error {type(e).__name__}")
             continue
         if not found:
-            h["errors"].append(f"{category}: no products found")
+            h["errors"].append(f"{category}: no products found ({parse.describe_page(result)})")
             continue
         h["ok_pages"] += 1
         too_vague = 0
