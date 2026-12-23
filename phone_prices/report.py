@@ -108,11 +108,10 @@ def _believable(rows):
     return [r[:2] for r in rows if usual / CHART_MAX_RATIO < r[1] < usual * CHART_MAX_RATIO]
 
 
-def history_chart(ctx):
-    """The watched models (cheapest shop, 90 days), then the listings whose
-    price fell the most in 30 days. Only rows of price changes are stored, so a
-    price holds until the next row. Returns botchart.email_chart()'s
-    {"png", "html", "text"}."""
+def history_panels(ctx):
+    """(panels, note): the watched models (cheapest shop, 90 days), then the
+    listings whose price fell the most in 30 days. Only rows of price changes
+    are stored, so a price holds until the next row."""
     today, history = ctx["today"], ctx["history"]
     watched, keys = [], set()
     for w in ctx["watchlist"]:
@@ -139,7 +138,23 @@ def history_chart(ctx):
     drops = sorted(drops.values(), key=lambda p: p["pct"])[:max(2, CHART_PANELS - len(watched))]
     note = f"Các máy giảm giá nhiều nhất trong {CHART_DROP_DAYS} ngày"
     note += ", sau các máy bạn theo dõi (giá rẻ nhất)." if watched else "."
-    return botchart.email_chart("pricechart", watched + drops, note=note)
+    return watched + drops, note
+
+
+def history_chart(ctx):
+    """history_panels() as botchart.email_chart()'s {"png", "html", "text"}."""
+    panels, note = history_panels(ctx)
+    return botchart.email_chart("pricechart", panels, note=note)
+
+
+def save_page_chart(ctx, path):
+    """The same panels as the email's chart, for the status page (docs/chart.json),
+    on every run. Written only when it changes; never stops the run."""
+    try:
+        panels, note = history_panels(ctx)
+        botchart.save_page(path, panels, note=note)
+    except Exception as e:  # noqa: BLE001
+        print(f"Could not update {path}: {e}")
 
 
 # --------------------------------------------------------------- sections

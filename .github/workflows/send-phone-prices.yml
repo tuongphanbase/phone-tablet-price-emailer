@@ -109,7 +109,7 @@ jobs:
           # A queued run checks out the commit it was started on, so main may
           # have moved (another run saved newer data). Put this run's files on
           # top of the newest main instead of rebasing, which conflicted.
-          files="docs/latest.json docs/models.json docs/prices.csv"
+          files="docs/latest.json docs/models.json docs/prices.csv docs/chart.json"
           keep="$RUNNER_TEMP/docs" && mkdir -p "$keep"
           for f in $files; do if [ -f "$f" ]; then cp "$f" "$keep/"; fi; done
           for attempt in 1 2 3; do

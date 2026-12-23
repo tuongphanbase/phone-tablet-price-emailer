@@ -111,6 +111,7 @@ def cmd_generate():
         "dashboard_url": dashboard_url(),
     }
     report.write_dashboard(ctx)
+    report.save_page_chart(ctx, os.path.join("docs", "chart.json"))
 
     fingerprint = hashlib.sha256(json.dumps(sorted((i["shop"], i.get("url") or i["name"], i["price"])
                                                    for i in snap["items"])).encode()).hexdigest()

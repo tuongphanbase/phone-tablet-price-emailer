@@ -13,6 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from phone_prices import collect, history, models, parse, report  # noqa: E402
+import botchart  # noqa: E402
 
 FIX = os.path.join(ROOT, "tests", "fixtures")
 
@@ -210,6 +211,14 @@ class EndToEnd(unittest.TestCase):
             with open(os.path.join(tmp, "docs", "latest.json"), encoding="utf-8") as f:
                 shops = {x["id"]: x for x in json.load(f)["shops"]}
             self.assertIn("HTTP 503", shops["down"]["errors"][0])  # the reason is kept
+
+            # The status page gets the same panels as the email's chart.
+            report.save_page_chart(ctx, os.path.join(tmp, "docs", "chart.json"))
+            with open(os.path.join(tmp, "docs", "chart.json"), encoding="utf-8") as f:
+                page = json.load(f)
+            panels, note = report.history_panels(ctx)
+            self.assertEqual([p["title"] for p in page["panels"]], [p["title"] for p in botchart.enough(panels)])
+            self.assertTrue(page["caption"].startswith(note))
         PAGES["https://a.vn/dt"] = fixture("cards.html")
 
     def test_watch_match_is_exact_enough(self):
