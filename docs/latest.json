@@ -1,9 +1,9 @@
 {
  "repo": "phone-tablet-price-emailer",
  "status": "ok",
- "updated_at": "2026-12-22T19:43:09+00:00",
- "item_count": 535,
- "model_count": 206,
+ "updated_at": "2026-12-23T06:37:51+00:00",
+ "item_count": 561,
+ "model_count": 222,
  "shops": [
   {
    "id": "tgdd",
@@ -28,9 +28,10 @@
   {
    "id": "cellphones",
    "name": "CellphoneS",
-   "count": 36,
-   "status": "ok",
+   "count": 16,
+   "status": "partial",
    "errors": [
+    "phone: no products found (\"Điện thoại thông minh | Smartphone chính\", 14 prices in 33201 characters)",
     "tablet: 1 item(s) skipped, name too short to tell the model"
    ]
   },
@@ -71,12 +72,9 @@
   {
    "id": "nguyenkim",
    "name": "Nguyễn Kim",
-   "count": 0,
-   "status": "failed",
-   "errors": [
-    "phone: no products found (\"\", 0 prices in 0 characters)",
-    "tablet: no products found (\"\", 0 prices in 0 characters)"
-   ]
+   "count": 46,
+   "status": "ok",
+   "errors": []
   },
   {
    "id": "mediamart",
