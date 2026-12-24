@@ -80,7 +80,11 @@ class SavedSources(source_samples.SampleTestCase):
                                       file=sys.stderr)
                                 self.skipTest(f"{name}: known broken")
                         else:
-                            found = self.run_check(name)
+                            try:
+                                found = self.run_check(name)
+                            except fetch.BlankPage as e:  # the site did not really answer
+                                print(f"::warning::{name}: the site sent a blank page ({e})", file=sys.stderr)
+                                self.skipTest(f"{name}: the site sent a blank page")
                         self.assert_products(found)
 
     def assert_products(self, found):

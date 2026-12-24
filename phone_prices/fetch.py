@@ -9,6 +9,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 import requests
+from bs4 import BeautifulSoup
 
 HEADERS = {
     "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -18,6 +19,24 @@ HEADERS = {
 }
 
 
+class BlankPage(RuntimeError):
+    """The site answered 200 with a page that shows nothing: no title and no
+    visible text, only scripts. Nguyễn Kim does this now and then (21/12 and
+    22/12/2026 in the bot, 23/12 in Check sources) between normal answers.
+    It is the site not answering, not a layout change, so the bot reports
+    the shop as unreachable and Check sources skips it with a warning. No
+    retry, and nothing is done to get past whatever the scripts check."""
+
+
+def is_blank_page(html):
+    soup = BeautifulSoup(html, "html.parser")
+    if soup.title and soup.title.get_text(strip=True):
+        return False
+    for tag in soup(["script", "style", "noscript", "template"]):
+        tag.decompose()
+    return len(soup.get_text(" ", strip=True)) < 20
+
+
 def fetch_http(url, timeout=25, retries=2):
     last = None
     for attempt in range(retries + 1):
@@ -25,6 +44,8 @@ def fetch_http(url, timeout=25, retries=2):
             r = requests.get(url, headers=HEADERS, timeout=timeout)
             if r.status_code == 200 and r.text:
                 r.encoding = r.encoding if r.encoding and r.encoding.lower() != "iso-8859-1" else "utf-8"
+                if r.text.lstrip().startswith("<") and is_blank_page(r.text):
+                    raise BlankPage("blank page (no title, no text)")
                 return r.text
             last = f"HTTP {r.status_code}"
             if r.status_code in (403, 404, 410):
