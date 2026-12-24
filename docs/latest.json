@@ -1,9 +1,9 @@
 {
  "repo": "phone-tablet-price-emailer",
  "status": "ok",
- "updated_at": "2026-12-24T06:49:12+00:00",
- "item_count": 589,
- "model_count": 236,
+ "updated_at": "2026-12-24T19:19:11+00:00",
+ "item_count": 539,
+ "model_count": 218,
  "shops": [
   {
    "id": "tgdd",
@@ -85,9 +85,12 @@
   {
    "id": "24hstore",
    "name": "24hStore",
-   "count": 50,
-   "status": "ok",
-   "errors": []
+   "count": 0,
+   "status": "failed",
+   "errors": [
+    "phone: ConnectTimeout",
+    "tablet: ConnectTimeout"
+   ]
   },
   {
    "id": "shopdunk",
