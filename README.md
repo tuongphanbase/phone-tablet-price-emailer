@@ -1,5 +1,7 @@
 # Phone & Tablet Price Emailer
 
+Live page: https://tuongphanbase.github.io/phone-tablet-price-emailer/
+
 Collects phone and tablet prices from many Vietnamese shops, compares the
 same model across shops, remembers the price history and emails you:
 
