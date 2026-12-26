@@ -255,6 +255,38 @@
    ]
   },
   {
+   "title": "Huawei Matepad 11 5 S 2026",
+   "detail": "Di Động Việt",
+   "value": "8.390.000 ₫",
+   "change": "▼ -30,0%",
+   "tone": "good",
+   "since": "so với 26/11",
+   "low": "8.390.000 ₫",
+   "high": "11.990.000 ₫",
+   "low_word": "thấp nhất",
+   "high_word": "cao nhất",
+   "summary": "Huawei Matepad 11 5 S 2026 (Di Động Việt): 8.390.000 ₫, ▼ -30,0% so với 26/11 (thấp nhất 8.390.000 ₫, cao nhất 11.990.000 ₫)",
+   "step": true,
+   "scale": [
+    8390000.0,
+    11990000.0
+   ],
+   "points": [
+    [
+     "2026-11-26",
+     11990000.0
+    ],
+    [
+     "2026-12-21",
+     10590000.0
+    ],
+    [
+     "2026-12-26",
+     8390000.0
+    ]
+   ]
+  },
+  {
    "title": "Oppo Find X10 256GB",
    "detail": "Clickbuy",
    "value": "26.269.000 ₫",
@@ -283,42 +315,6 @@
     [
      "2026-12-26",
      26269000.0
-    ]
-   ]
-  },
-  {
-   "title": "Honor Pad X7B 128GB",
-   "detail": "Minh Tuấn Mobile",
-   "value": "5.490.000 ₫",
-   "change": "▼ -15,4%",
-   "tone": "good",
-   "since": "so với 26/11",
-   "low": "5.490.000 ₫",
-   "high": "6.490.000 ₫",
-   "low_word": "thấp nhất",
-   "high_word": "cao nhất",
-   "summary": "Honor Pad X7B 128GB (Minh Tuấn Mobile): 5.490.000 ₫, ▼ -15,4% so với 26/11 (thấp nhất 5.490.000 ₫, cao nhất 6.490.000 ₫)",
-   "step": true,
-   "scale": [
-    5490000.0,
-    6490000.0
-   ],
-   "points": [
-    [
-     "2026-11-26",
-     6490000.0
-    ],
-    [
-     "2026-11-27",
-     5990000.0
-    ],
-    [
-     "2026-12-02",
-     5490000.0
-    ],
-    [
-     "2026-12-26",
-     5490000.0
     ]
    ]
   }
