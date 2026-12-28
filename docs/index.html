@@ -38,6 +38,8 @@
     <div><span class="k">Cửa hàng hoạt động</span><span class="v" id="shopsOk">—</span></div>
   </section>
 
+  <section id="history" hidden></section>
+
   <section class="tools" aria-label="Lọc">
     <input class="input q" id="q" type="search" placeholder="Tìm model, ví dụ iPhone 16 Pro Max, Galaxy S25, iPad Air" aria-label="Tìm model">
     <select class="input sel" id="cat" aria-label="Loại máy">
@@ -66,5 +68,7 @@
   </details>
 </main>
 <script src="app.js"></script>
+<script src="../emailer-dashboard/botchart.js"></script>
+<script>if(window.BotChart) BotChart.mount(document.getElementById('history'), {repo: 'phone-tablet-price-emailer'});</script>
 </body>
 </html>

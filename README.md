@@ -1,10 +1,15 @@
 # Phone & Tablet Price Emailer
 
+Live page: https://tuongphanbase.github.io/phone-tablet-price-emailer/
+
 Collects phone and tablet prices from many Vietnamese shops, compares the
 same model across shops, remembers the price history and emails you:
 
 - **the models you follow** (`watchlist.json`), with the cheapest shop and a
   mark when the price reaches the target you set;
+- **a history chart**: each watched model's cheapest price over the last 90
+  days, then the listings whose price fell the most in 30 days, six rows in all (an inline PNG
+  from `botchart.py`, shared with the other bots; Gmail removes SVG);
 - **price drops** of 3% or more since the last change;
 - **a comparison** of models sold by two or more shops (cheapest, dearest, difference);
 - **the state of every shop**, so you can see when a shop's page changed and
@@ -27,6 +32,11 @@ parser finds products in three ways, so it works on most shop pages:
 1. JSON-LD product data that shops publish for Google;
 2. product data embedded as JSON in the page (e.g. Next.js `__NEXT_DATA__`);
 3. product cards in the HTML (a link with a name next to a "₫" price).
+
+A shop that gives nothing says why in the shop list of the email and in
+`docs/latest.json`: an HTTP error, or the title of the page it got and how
+many prices that page shows (0 prices usually means a bot check or a page
+that needs the browser).
 
 If a shop draws its products with JavaScript, add `"browser": true`. If
 `auto` picks the wrong things, add CSS `selectors` (see the help at the top
@@ -58,6 +68,13 @@ Without the Gmail secrets the run still updates the dashboard and skips the
 email. The price history is kept on the `phone-price-state` branch. With
 `SEND_ONLY_ON_CHANGE=true` no email is sent when no price changed.
 
+Runs wait for each other (one `concurrency` group), and a run does not email
+news that a recent email already gave: if it has no new price drop and no
+newly reached target, and the last email went out less than
+`MIN_HOURS_BETWEEN_EMAILS` hours ago (default 6), it skips the email. What
+the last emails said is kept in `state/last_email.json` on the state branch.
+To send anyway, run the workflow by hand with **force** ticked.
+
 Locally:
 
 ```
@@ -81,5 +98,10 @@ pages, model matching, price history, the email and the dashboard files.
 - `phone_prices/models.py` — recognises the same model across shops
 - `phone_prices/collect.py` — runs all shops and groups offers by model
 - `phone_prices/history.py` — price history and drops
+- `phone_prices/sent.py` — remembers recent emails so the same news is not sent twice
 - `phone_prices/report.py` — the email sections and the dashboard files
 - `docs/` — the dashboard
+
+## Saved source pages
+
+`tests/fixtures/sources/` holds saved copies of the real pages the bot reads, and `tests/test_source_samples.py` checks the bot still reads them, offline, on every push. The **Check sources** workflow fetches fresh copies every day (no email, no secrets) and turns red when a site changes its layout, before the bot sends a wrong or empty email. Run it by hand with **save** ticked to replace the saved copies; `python tools/capture_sources.py` does the same locally.
