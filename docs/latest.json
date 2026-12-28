@@ -1,9 +1,9 @@
 {
  "repo": "phone-tablet-price-emailer",
  "status": "ok",
- "updated_at": "2026-12-28T07:30:21+00:00",
- "item_count": 584,
- "model_count": 233,
+ "updated_at": "2026-12-28T23:04:27+00:00",
+ "item_count": 555,
+ "model_count": 220,
  "shops": [
   {
    "id": "tgdd",
@@ -28,7 +28,7 @@
   {
    "id": "cellphones",
    "name": "CellphoneS",
-   "count": 36,
+   "count": 20,
    "status": "ok",
    "errors": [
     "tablet: 1 item(s) skipped, name too short to tell the model"
@@ -71,9 +71,12 @@
   {
    "id": "nguyenkim",
    "name": "Nguyễn Kim",
-   "count": 46,
-   "status": "ok",
-   "errors": []
+   "count": 0,
+   "status": "failed",
+   "errors": [
+    "phone: blank page (no title, no text)",
+    "tablet: blank page (no title, no text)"
+   ]
   },
   {
    "id": "mediamart",
@@ -92,7 +95,7 @@
   {
    "id": "shopdunk",
    "name": "ShopDunk",
-   "count": 51,
+   "count": 84,
    "status": "ok",
    "errors": []
   },
