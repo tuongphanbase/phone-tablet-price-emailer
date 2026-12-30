@@ -64,3 +64,29 @@ def record(state, news, now, today):
     kept = [[k, d] for k, d in (state or {}).get("news", []) if d >= cutoff and k not in news]
     return {"sent_at": now.astimezone(timezone.utc).isoformat(timespec="seconds"),
             "news": kept + [[k, today] for k in sorted(news)]}
+
+
+def alerts(news, drop_pct):
+    """The news worth an email of its own since 30/12/2026, when the daily
+    prices go in emailer-dashboard's morning summary: a watched model at or
+    under its target, or a drop of at least `drop_pct` percent."""
+    out = set()
+    for key in news:
+        kind = key.split("|", 1)[0]
+        if kind == "target":
+            out.add(key)
+        elif kind == "drop":
+            try:
+                before, after = (float(x) for x in key.rsplit("|", 2)[1:])
+            except ValueError:
+                continue
+            if before > 0 and (before - after) * 100 / before >= drop_pct:
+                out.add(key)
+    return out
+
+
+def new_alerts(state, news, drop_pct):
+    """The alerts in `news` that no recent email gave."""
+    told = {k for k, _ in (state or {}).get("news", [])}
+    return alerts(news, drop_pct) - told
+

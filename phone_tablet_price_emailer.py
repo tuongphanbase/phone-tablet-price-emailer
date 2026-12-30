@@ -18,6 +18,11 @@ Environment variables (all optional except the Gmail ones for "send"):
                                         long after the last one (default 6, 0 = off)
     FORCE_SEND                          "true": email even when nothing is new
     MIN_DROP_PCT                        smallest drop listed in the email (default 3)
+    ALERT_ONLY                          "true": email only for an alert (a watched model at or
+                                        under its target, or a drop of ALERT_DROP_PCT or more);
+                                        the daily prices go in emailer-dashboard's morning
+                                        summary (since 30/12/2026, set in the workflow)
+    ALERT_DROP_PCT                      smallest drop that is an alert (default 10)
     TIMEZONE                            default Asia/Ho_Chi_Minh
 """
 import hashlib
@@ -47,6 +52,13 @@ def min_hours():
         return float(os.environ.get("MIN_HOURS_BETWEEN_EMAILS") or "6")
     except ValueError:
         return 6.0
+
+
+def alert_drop_pct():
+    try:
+        return float(os.environ.get("ALERT_DROP_PCT") or "10")
+    except ValueError:
+        return 10.0
 
 
 def now_local():
@@ -128,6 +140,10 @@ def cmd_generate():
     last = sent.load(SENT_FILE)
     utc_now = datetime.now(timezone.utc)
     ok, why = sent.decide(last, news, utc_now, min_hours())
+    if ok and env_flag("ALERT_ONLY"):
+        fresh = sent.new_alerts(last, news, alert_drop_pct())
+        ok, why = bool(fresh), (f"{len(fresh)} new alert(s)" if fresh else
+                                "no target price reached and no big drop (the prices are in the morning summary)")
     if not ok and not force:
         print(f"Not sending: {why}.")
         return

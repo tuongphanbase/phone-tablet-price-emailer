@@ -309,6 +309,13 @@ class SameNewsNotEmailedTwice(unittest.TestCase):
         self.assertTrue(self.sent.decide(state, {"drop|a|2|1"}, self.hours(12), 6)[0])
         self.assertTrue(self.sent.decide(state, set(), self.hours(0.1), 0)[0])  # 0 = off
 
+    def test_only_targets_and_big_drops_are_alerts(self):
+        news = {"drop|a|https://a.vn/p|1000|950", "drop|b|https://b.vn/p|1000|880", "target|iphone 16|256gb|900"}
+        self.assertEqual(self.sent.alerts(news, 10), {"drop|b|https://b.vn/p|1000|880", "target|iphone 16|256gb|900"})
+        state = self.sent.record(None, {"target|iphone 16|256gb|900"}, self.t0, "2026-12-21")
+        self.assertEqual(self.sent.new_alerts(state, news, 10), {"drop|b|https://b.vn/p|1000|880"})
+        self.assertEqual(self.sent.new_alerts(state, {"target|iphone 16|256gb|900"}, 10), set())
+
     def test_record_keeps_recent_news_only(self):
         state = self.sent.record(None, {"drop|old|2|1"}, self.t0, "2026-12-10")
         state = self.sent.record(state, {"drop|a|2|1"}, self.t0, "2026-12-21")

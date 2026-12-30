@@ -2,8 +2,9 @@ name: Send phone & tablet prices
 
 on:
   schedule:
-    # 07:43 and 19:43 Vietnam time (00:43 and 12:43 UTC).
-    - cron: "43 0,12 * * *"
+    # 05:43 and 17:43 Vietnam time (22:43 and 10:43 UTC), so the morning
+    # prices are saved before emailer-dashboard's summary email (from 7:00).
+    - cron: "43 22,10 * * *"
   workflow_dispatch:
     inputs:
       command:
@@ -41,6 +42,11 @@ jobs:
       TIMEZONE: Asia/Ho_Chi_Minh
       SEND_ONLY_ON_CHANGE: "true"
       MIN_HOURS_BETWEEN_EMAILS: "6"
+      # Since 30/12/2026 the daily prices go in emailer-dashboard's morning
+      # summary; this bot emails on its own only when a watched model reaches
+      # its target price or a price drops 10% or more.
+      ALERT_ONLY: "true"
+      ALERT_DROP_PCT: "10"
       FORCE_SEND: ${{ github.event.inputs.force }}
     steps:
       - uses: actions/checkout@v7

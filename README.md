@@ -57,8 +57,14 @@ storage size. Add a brand to `BRANDS` if one is missing.
 
 ## Running it
 
-GitHub Actions (`.github/workflows/send-phone-prices.yml`) runs at 07:43 and
-19:43 Vietnam time. Add these repository secrets (Settings → Secrets and
+GitHub Actions (`.github/workflows/send-phone-prices.yml`) runs at 05:43 and
+17:43 Vietnam time.
+
+Since 30/12/2026 the daily prices go in the "Tổng hợp buổi sáng" email of
+[emailer-dashboard](https://github.com/tuongphanbase/emailer-dashboard) (it
+reads `docs/models.json`), and this bot emails on its own only for an alert
+(`ALERT_ONLY=true` in the workflow): a watched model at or under its target
+price, or a price that dropped `ALERT_DROP_PCT` (10) percent or more. Add these repository secrets (Settings → Secrets and
 variables → Actions):
 
 - `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD` (a Gmail app password)
