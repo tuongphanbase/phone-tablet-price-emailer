@@ -255,78 +255,74 @@
    ]
   },
   {
-   "title": "Huawei Matepad 11 5 S 2026",
-   "detail": "Di Động Việt",
-   "value": "10.090.000 ₫",
-   "change": "▼ -15,8%",
+   "title": "Samsung Galaxy Tab A11 64GB",
+   "detail": "Hoàng Hà Mobile",
+   "value": "2.954.000 ₫",
+   "change": "▼ -17,7%",
    "tone": "good",
    "since": "so với 01/12",
-   "low": "8.390.000 ₫",
-   "high": "11.990.000 ₫",
+   "low": "2.954.000 ₫",
+   "high": "3.590.000 ₫",
    "low_word": "thấp nhất",
    "high_word": "cao nhất",
-   "summary": "Huawei Matepad 11 5 S 2026 (Di Động Việt): 10.090.000 ₫, ▼ -15,8% so với 01/12 (thấp nhất 8.390.000 ₫, cao nhất 11.990.000 ₫)",
+   "summary": "Samsung Galaxy Tab A11 64GB (Hoàng Hà Mobile): 2.954.000 ₫, ▼ -17,7% so với 01/12 (thấp nhất 2.954.000 ₫, cao nhất 3.590.000 ₫)",
    "step": true,
    "scale": [
-    8390000.0,
-    11990000.0
+    2954000.0,
+    3590000.0
    ],
    "points": [
     [
      "2026-12-01",
-     11990000.0
+     3590000.0
     ],
     [
-     "2026-12-21",
-     10590000.0
-    ],
-    [
-     "2026-12-26",
-     8390000.0
+     "2026-12-23",
+     3506000.0
     ],
     [
      "2026-12-31",
-     10090000.0
+     2954000.0
     ]
    ]
   },
   {
-   "title": "Lenovo Legion Tab Gen 5 256GB",
-   "detail": "CellphoneS",
-   "value": "19.600.000 ₫",
-   "change": "▼ -10,1%",
+   "title": "Samsung Galaxy A08 64GB",
+   "detail": "Hoàng Hà Mobile",
+   "value": "3.448.000 ₫",
+   "change": "▼ -13,6%",
    "tone": "good",
    "since": "so với 01/12",
-   "low": "19.600.000 ₫",
-   "high": "23.490.000 ₫",
+   "low": "3.448.000 ₫",
+   "high": "3.990.000 ₫",
    "low_word": "thấp nhất",
    "high_word": "cao nhất",
-   "summary": "Lenovo Legion Tab Gen 5 256GB (CellphoneS): 19.600.000 ₫, ▼ -10,1% so với 01/12 (thấp nhất 19.600.000 ₫, cao nhất 23.490.000 ₫)",
+   "summary": "Samsung Galaxy A08 64GB (Hoàng Hà Mobile): 3.448.000 ₫, ▼ -13,6% so với 01/12 (thấp nhất 3.448.000 ₫, cao nhất 3.990.000 ₫)",
    "step": true,
    "scale": [
-    19600000.0,
-    23490000.0
+    3448000.0,
+    3990000.0
    ],
    "points": [
     [
      "2026-12-01",
-     21790000.0
-    ],
-    [
-     "2026-12-03",
-     23490000.0
-    ],
-    [
-     "2026-12-11",
-     19990000.0
+     3990000.0
     ],
     [
      "2026-12-18",
-     19600000.0
+     3942000.0
+    ],
+    [
+     "2026-12-19",
+     3990000.0
+    ],
+    [
+     "2026-12-29",
+     3790000.0
     ],
     [
      "2026-12-31",
-     19600000.0
+     3448000.0
     ]
    ]
   }
