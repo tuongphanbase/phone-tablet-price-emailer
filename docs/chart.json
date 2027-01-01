@@ -71,21 +71,25 @@
     [
      "2027-01-01",
      22990000.0
+    ],
+    [
+     "2027-01-02",
+     22990000.0
     ]
    ]
   },
   {
    "title": "Samsung Galaxy S25 Ultra 256GB",
-   "detail": "Hoàng Hà Mobile",
-   "value": "24.690.000 ₫",
-   "change": "▼ -0,4%",
+   "detail": "Clickbuy",
+   "value": "24.290.000 ₫",
+   "change": "▼ -2,0%",
    "tone": "good",
    "since": "so với 08/10",
    "low": "23.208.000 ₫",
    "high": "25.184.000 ₫",
    "low_word": "thấp nhất",
    "high_word": "cao nhất",
-   "summary": "Samsung Galaxy S25 Ultra 256GB (Hoàng Hà Mobile): 24.690.000 ₫, ▼ -0,4% so với 08/10 (thấp nhất 23.208.000 ₫, cao nhất 25.184.000 ₫)",
+   "summary": "Samsung Galaxy S25 Ultra 256GB (Clickbuy): 24.290.000 ₫, ▼ -2,0% so với 08/10 (thấp nhất 23.208.000 ₫, cao nhất 25.184.000 ₫)",
    "step": true,
    "scale": [
     23208000.0,
@@ -179,6 +183,10 @@
     [
      "2027-01-01",
      24690000.0
+    ],
+    [
+     "2027-01-02",
+     24290000.0
     ]
    ]
   },
@@ -188,12 +196,12 @@
    "value": "1.600.000 ₫",
    "change": "▼ -34,7%",
    "tone": "good",
-   "since": "so với 02/12",
+   "since": "so với 03/12",
    "low": "1.600.000 ₫",
    "high": "2.450.000 ₫",
    "low_word": "thấp nhất",
    "high_word": "cao nhất",
-   "summary": "Samsung Galaxy Tab A11 Chính 64GB (24hStore): 1.600.000 ₫, ▼ -34,7% so với 02/12 (thấp nhất 1.600.000 ₫, cao nhất 2.450.000 ₫)",
+   "summary": "Samsung Galaxy Tab A11 Chính 64GB (24hStore): 1.600.000 ₫, ▼ -34,7% so với 03/12 (thấp nhất 1.600.000 ₫, cao nhất 2.450.000 ₫)",
    "step": true,
    "scale": [
     1600000.0,
@@ -201,7 +209,7 @@
    ],
    "points": [
     [
-     "2026-12-02",
+     "2026-12-03",
      2450000.0
     ],
     [
@@ -213,7 +221,7 @@
      1600000.0
     ],
     [
-     "2027-01-01",
+     "2027-01-02",
      1600000.0
     ]
    ]
@@ -221,15 +229,15 @@
   {
    "title": "Oppo Find X10 256GB",
    "detail": "Clickbuy",
-   "value": "26.990.000 ₫",
-   "change": "▼ -20,1%",
+   "value": "26.790.000 ₫",
+   "change": "▼ -20,7%",
    "tone": "good",
    "since": "so với 23/12",
    "low": "26.269.000 ₫",
    "high": "33.790.000 ₫",
    "low_word": "thấp nhất",
    "high_word": "cao nhất",
-   "summary": "Oppo Find X10 256GB (Clickbuy): 26.990.000 ₫, ▼ -20,1% so với 23/12 (thấp nhất 26.269.000 ₫, cao nhất 33.790.000 ₫)",
+   "summary": "Oppo Find X10 256GB (Clickbuy): 26.790.000 ₫, ▼ -20,7% so với 23/12 (thấp nhất 26.269.000 ₫, cao nhất 33.790.000 ₫)",
    "step": true,
    "scale": [
     26269000.0,
@@ -247,86 +255,66 @@
     [
      "2027-01-01",
      26990000.0
+    ],
+    [
+     "2027-01-02",
+     26790000.0
+    ]
+   ]
+  },
+  {
+   "title": "Honor Magic V5 Vàng Bình Minh 512GB",
+   "detail": "Nguyễn Kim",
+   "value": "35.990.000 ₫",
+   "change": "▼ -20,0%",
+   "tone": "good",
+   "since": "so với 03/12",
+   "low": "35.990.000 ₫",
+   "high": "44.990.000 ₫",
+   "low_word": "thấp nhất",
+   "high_word": "cao nhất",
+   "summary": "Honor Magic V5 Vàng Bình Minh 512GB (Nguyễn Kim): 35.990.000 ₫, ▼ -20,0% so với 03/12 (thấp nhất 35.990.000 ₫, cao nhất 44.990.000 ₫)",
+   "step": true,
+   "scale": [
+    35990000.0,
+    44990000.0
+   ],
+   "points": [
+    [
+     "2026-12-03",
+     44990000.0
+    ],
+    [
+     "2027-01-02",
+     35990000.0
     ]
    ]
   },
   {
    "title": "Samsung Galaxy Tab A11 64GB",
-   "detail": "Hoàng Hà Mobile",
-   "value": "2.954.000 ₫",
-   "change": "▼ -17,7%",
+   "detail": "Nguyễn Kim",
+   "value": "3.699.000 ₫",
+   "change": "▼ -15,9%",
    "tone": "good",
-   "since": "so với 02/12",
-   "low": "2.954.000 ₫",
-   "high": "3.590.000 ₫",
+   "since": "so với 03/12",
+   "low": "3.699.000 ₫",
+   "high": "4.399.000 ₫",
    "low_word": "thấp nhất",
    "high_word": "cao nhất",
-   "summary": "Samsung Galaxy Tab A11 64GB (Hoàng Hà Mobile): 2.954.000 ₫, ▼ -17,7% so với 02/12 (thấp nhất 2.954.000 ₫, cao nhất 3.590.000 ₫)",
+   "summary": "Samsung Galaxy Tab A11 64GB (Nguyễn Kim): 3.699.000 ₫, ▼ -15,9% so với 03/12 (thấp nhất 3.699.000 ₫, cao nhất 4.399.000 ₫)",
    "step": true,
    "scale": [
-    2954000.0,
-    3590000.0
+    3699000.0,
+    4399000.0
    ],
    "points": [
     [
-     "2026-12-02",
-     3590000.0
+     "2026-12-03",
+     4399000.0
     ],
     [
-     "2026-12-23",
-     3506000.0
-    ],
-    [
-     "2026-12-31",
-     2954000.0
-    ],
-    [
-     "2027-01-01",
-     2954000.0
-    ]
-   ]
-  },
-  {
-   "title": "Samsung Galaxy A08 64GB",
-   "detail": "Hoàng Hà Mobile",
-   "value": "3.448.000 ₫",
-   "change": "▼ -13,6%",
-   "tone": "good",
-   "since": "so với 02/12",
-   "low": "3.448.000 ₫",
-   "high": "3.990.000 ₫",
-   "low_word": "thấp nhất",
-   "high_word": "cao nhất",
-   "summary": "Samsung Galaxy A08 64GB (Hoàng Hà Mobile): 3.448.000 ₫, ▼ -13,6% so với 02/12 (thấp nhất 3.448.000 ₫, cao nhất 3.990.000 ₫)",
-   "step": true,
-   "scale": [
-    3448000.0,
-    3990000.0
-   ],
-   "points": [
-    [
-     "2026-12-02",
-     3990000.0
-    ],
-    [
-     "2026-12-18",
-     3942000.0
-    ],
-    [
-     "2026-12-19",
-     3990000.0
-    ],
-    [
-     "2026-12-29",
-     3790000.0
-    ],
-    [
-     "2026-12-31",
-     3448000.0
-    ],
-    [
-     "2027-01-01",
-     3448000.0
+     "2027-01-02",
+     3699000.0
     ]
    ]
   }
