@@ -1,9 +1,9 @@
 {
  "repo": "phone-tablet-price-emailer",
  "status": "ok",
- "updated_at": "2026-12-31T18:15:14+00:00",
- "item_count": 568,
- "model_count": 229,
+ "updated_at": "2027-01-01T03:18:37+00:00",
+ "item_count": 567,
+ "model_count": 228,
  "shops": [
   {
    "id": "tgdd",
@@ -28,7 +28,7 @@
   {
    "id": "cellphones",
    "name": "CellphoneS",
-   "count": 36,
+   "count": 35,
    "status": "ok",
    "errors": [
     "tablet: 1 item(s) skipped, name too short to tell the model"
@@ -47,14 +47,14 @@
   {
    "id": "hoangha",
    "name": "Hoàng Hà Mobile",
-   "count": 40,
+   "count": 38,
    "status": "ok",
    "errors": []
   },
   {
    "id": "didongviet",
    "name": "Di Động Việt",
-   "count": 30,
+   "count": 32,
    "status": "ok",
    "errors": []
   },

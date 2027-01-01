@@ -5,15 +5,15 @@
   {
    "title": "Apple iPhone 16 128GB",
    "detail": "24hStore",
-   "value": "21.490.000 ₫",
-   "change": "▼ -6,5%",
-   "tone": "good",
-   "since": "so với 08/10",
+   "value": "22.990.000 ₫",
+   "change": "không đổi",
+   "tone": "",
+   "since": "từ 08/10",
    "low": "21.490.000 ₫",
    "high": "22.990.000 ₫",
    "low_word": "thấp nhất",
    "high_word": "cao nhất",
-   "summary": "Apple iPhone 16 128GB (24hStore): 21.490.000 ₫, ▼ -6,5% so với 08/10 (thấp nhất 21.490.000 ₫, cao nhất 22.990.000 ₫)",
+   "summary": "Apple iPhone 16 128GB (24hStore): 22.990.000 ₫, không đổi so với 08/10 (thấp nhất 21.490.000 ₫, cao nhất 22.990.000 ₫)",
    "step": true,
    "scale": [
     21490000.0,
@@ -70,7 +70,7 @@
     ],
     [
      "2027-01-01",
-     21490000.0
+     22990000.0
     ]
    ]
   },
@@ -251,62 +251,82 @@
    ]
   },
   {
-   "title": "Apple iPad Air M4 2026 11 Cellular 1TB",
-   "detail": "24hStore",
-   "value": "34.390.000 ₫",
-   "change": "▼ -11,8%",
+   "title": "Samsung Galaxy Tab A11 64GB",
+   "detail": "Hoàng Hà Mobile",
+   "value": "2.954.000 ₫",
+   "change": "▼ -17,7%",
    "tone": "good",
    "since": "so với 02/12",
-   "low": "34.390.000 ₫",
-   "high": "38.990.000 ₫",
+   "low": "2.954.000 ₫",
+   "high": "3.590.000 ₫",
    "low_word": "thấp nhất",
    "high_word": "cao nhất",
-   "summary": "Apple iPad Air M4 2026 11 Cellular 1TB (24hStore): 34.390.000 ₫, ▼ -11,8% so với 02/12 (thấp nhất 34.390.000 ₫, cao nhất 38.990.000 ₫)",
+   "summary": "Samsung Galaxy Tab A11 64GB (Hoàng Hà Mobile): 2.954.000 ₫, ▼ -17,7% so với 02/12 (thấp nhất 2.954.000 ₫, cao nhất 3.590.000 ₫)",
    "step": true,
    "scale": [
-    34390000.0,
-    38990000.0
+    2954000.0,
+    3590000.0
    ],
    "points": [
     [
      "2026-12-02",
-     38990000.0
+     3590000.0
+    ],
+    [
+     "2026-12-23",
+     3506000.0
+    ],
+    [
+     "2026-12-31",
+     2954000.0
     ],
     [
      "2027-01-01",
-     34390000.0
+     2954000.0
     ]
    ]
   },
   {
-   "title": "Honor Magic Pad 3",
-   "detail": "Di Động Thông Minh",
-   "value": "8.890.000 ₫",
-   "change": "▼ -7,3%",
+   "title": "Samsung Galaxy A08 64GB",
+   "detail": "Hoàng Hà Mobile",
+   "value": "3.448.000 ₫",
+   "change": "▼ -13,6%",
    "tone": "good",
-   "since": "so với 18/12",
-   "low": "8.890.000 ₫",
-   "high": "9.590.000 ₫",
+   "since": "so với 02/12",
+   "low": "3.448.000 ₫",
+   "high": "3.990.000 ₫",
    "low_word": "thấp nhất",
    "high_word": "cao nhất",
-   "summary": "Honor Magic Pad 3 (Di Động Thông Minh): 8.890.000 ₫, ▼ -7,3% so với 18/12 (thấp nhất 8.890.000 ₫, cao nhất 9.590.000 ₫)",
+   "summary": "Samsung Galaxy A08 64GB (Hoàng Hà Mobile): 3.448.000 ₫, ▼ -13,6% so với 02/12 (thấp nhất 3.448.000 ₫, cao nhất 3.990.000 ₫)",
    "step": true,
    "scale": [
-    8890000.0,
-    9590000.0
+    3448000.0,
+    3990000.0
    ],
    "points": [
     [
-     "2026-12-18",
-     9590000.0
+     "2026-12-02",
+     3990000.0
     ],
     [
-     "2026-12-20",
-     8890000.0
+     "2026-12-18",
+     3942000.0
+    ],
+    [
+     "2026-12-19",
+     3990000.0
+    ],
+    [
+     "2026-12-29",
+     3790000.0
+    ],
+    [
+     "2026-12-31",
+     3448000.0
     ],
     [
      "2027-01-01",
-     8890000.0
+     3448000.0
     ]
    ]
   }
