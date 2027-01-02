@@ -191,6 +191,46 @@
    ]
   },
   {
+   "title": "Xiaomi Redmi Note 17 128GB",
+   "detail": "24hStore",
+   "value": "2.800.000 ₫",
+   "change": "▼ -37,6%",
+   "tone": "good",
+   "since": "so với 03/12",
+   "low": "2.800.000 ₫",
+   "high": "4.490.000 ₫",
+   "low_word": "thấp nhất",
+   "high_word": "cao nhất",
+   "summary": "Xiaomi Redmi Note 17 128GB (24hStore): 2.800.000 ₫, ▼ -37,6% so với 03/12 (thấp nhất 2.800.000 ₫, cao nhất 4.490.000 ₫)",
+   "step": true,
+   "scale": [
+    2800000.0,
+    4490000.0
+   ],
+   "points": [
+    [
+     "2026-12-03",
+     4490000.0
+    ],
+    [
+     "2026-12-15",
+     4450000.0
+    ],
+    [
+     "2026-12-18",
+     4290000.0
+    ],
+    [
+     "2026-12-29",
+     4190000.0
+    ],
+    [
+     "2027-01-02",
+     2800000.0
+    ]
+   ]
+  },
+  {
    "title": "Samsung Galaxy Tab A11 Chính 64GB",
    "detail": "24hStore",
    "value": "1.600.000 ₫",
@@ -287,34 +327,6 @@
     [
      "2027-01-02",
      35990000.0
-    ]
-   ]
-  },
-  {
-   "title": "Samsung Galaxy Tab A11 64GB",
-   "detail": "Nguyễn Kim",
-   "value": "3.699.000 ₫",
-   "change": "▼ -15,9%",
-   "tone": "good",
-   "since": "so với 03/12",
-   "low": "3.699.000 ₫",
-   "high": "4.399.000 ₫",
-   "low_word": "thấp nhất",
-   "high_word": "cao nhất",
-   "summary": "Samsung Galaxy Tab A11 64GB (Nguyễn Kim): 3.699.000 ₫, ▼ -15,9% so với 03/12 (thấp nhất 3.699.000 ₫, cao nhất 4.399.000 ₫)",
-   "step": true,
-   "scale": [
-    3699000.0,
-    4399000.0
-   ],
-   "points": [
-    [
-     "2026-12-03",
-     4399000.0
-    ],
-    [
-     "2027-01-02",
-     3699000.0
     ]
    ]
   }

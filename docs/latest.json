@@ -1,9 +1,9 @@
 {
  "repo": "phone-tablet-price-emailer",
  "status": "ok",
- "updated_at": "2027-01-01T18:34:33+00:00",
- "item_count": 613,
- "model_count": 242,
+ "updated_at": "2027-01-02T02:59:05+00:00",
+ "item_count": 607,
+ "model_count": 248,
  "shops": [
   {
    "id": "tgdd",
@@ -28,9 +28,10 @@
   {
    "id": "cellphones",
    "name": "CellphoneS",
-   "count": 20,
-   "status": "ok",
+   "count": 14,
+   "status": "partial",
    "errors": [
+    "phone: no products found (\"Điện thoại thông minh | Smartphone chính\", 8 prices in 33052 characters)",
     "tablet: 1 item(s) skipped, name too short to tell the model"
    ]
   },
